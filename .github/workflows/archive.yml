@@ -1,0 +1,104 @@
+name: Transparency archive
+
+# Every 6 hours: fetch the OpenAuthority log, its checkpoints, the current trust
+# store release and the evidence behind each check; verify all of it with the
+# independent monitor; commit what changed together with the monitor's state.
+#
+# The committed state (state/monitor-state.json) is what lets each run detect a
+# rewritten history: it holds the last verified tree head and every checkpoint
+# seen. The monitor only advances it after a run in which every check passed.
+
+on:
+  schedule:
+    - cron: "41 */6 * * *"   # off the top of the hour, when GitHub delays scheduled runs most
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: transparency-archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the archive
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check out the monitor
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: CaramelFox-Networks/OpenAuthority
+          # Pin a reviewed commit by setting the repository variable OA_MONITOR_REF.
+          ref: ${{ vars.OA_MONITOR_REF || 'main' }}
+          path: .monitor
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - run: pip install -r .monitor/monitor/requirements.txt
+
+      - name: Fetch the log
+        run: scripts/fetch.sh archive
+
+      - name: Verify with the independent monitor
+        id: monitor
+        run: |
+          set +e
+          mkdir -p state
+          python .monitor/monitor/oa_monitor.py \
+            --state state/monitor-state.json --report state/monitor-report.json \
+            --epochs .monitor/monitor/known-epochs.json | tee state/monitor-output.txt
+          code=${PIPESTATUS[0]}
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          { echo '```'; cat state/monitor-output.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+
+      # A failed verification is committed too: what the log served when the
+      # check failed is exactly what needs keeping. Only a fetch error (exit 2)
+      # commits nothing.
+      - name: Commit
+        id: commit
+        if: steps.monitor.outputs.code != '2'
+        env:
+          CODE: ${{ steps.monitor.outputs.code }}
+        run: |
+          cp archive/snapshot.json openauthority-snapshot.json   # kept at its old path for existing readers
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add archive state openauthority-snapshot.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          status=$([ "$CODE" = "0" ] && echo "verified" || echo "MONITOR FAILED")
+          cp=$(jq -r '.checkpointId' archive/tree-head.json)
+          size=$(jq -r '.currentTreeSize' archive/tree-head.json)
+          git commit -q -m "archive: checkpoint $cp, log size $size, $status ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Release each new verified checkpoint
+        if: steps.monitor.outputs.code == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp=$(jq -r '.checkpointId' archive/tree-head.json)
+          tag="checkpoint-$(printf '%06d' "$cp")"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            exit 0
+          fi
+          tar -czf archive.tar.gz archive
+          gh release create "$tag" archive.tar.gz archive/snapshot.json state/monitor-report.json \
+            --title "Checkpoint $cp" \
+            --notes "OpenAuthority log at checkpoint $cp ($(jq -r '.treeSize' archive/tree-head.json) entries), verified by the independent monitor. archive.tar.gz holds the full log, every checkpoint and the evidence behind each check."
+
+      - name: Fail if the log did not verify
+        if: steps.monitor.outputs.code != '0'
+        run: |
+          echo "::error::The monitor exited with ${{ steps.monitor.outputs.code }} (1: a check failed, 2: data could not be fetched). See the summary."
+          exit 1
