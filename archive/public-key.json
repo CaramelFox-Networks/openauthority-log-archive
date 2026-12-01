@@ -1,0 +1,8 @@
+{
+  "algorithm": "ECDSA-P256",
+  "format": "SPKI-Base64",
+  "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAErVoA3JtWyNrsWX0Nw2iOKO0xKXlbZBnwDj/qIXp7ApMevGCK+kAKCaHmKL5XFpP/x5VuR0QnNDBIC7yyIIW/qg==",
+  "canonicalization": "RFC8785-JCS",
+  "signatureAlgorithm": "ECDSA-P256-SHA256",
+  "usage": "Verify signatures on tree heads, checkpoints, manifests, and snapshots"
+}

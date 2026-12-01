@@ -1,0 +1,503 @@
+{
+  "facts": {
+    "tree_size": 402,
+    "root": "91a48bd03949d18f4ecd40f372365a999bf0ed6a074c3aabf25066f1b27cb736",
+    "release_checkpoint": 394,
+    "release_dnssec": "2 proven, 0 partial, 0 none",
+    "rekor_skew": "median +0.1s, max +10.0s"
+  },
+  "checks": [
+    {
+      "section": "Log key",
+      "label": "Published key equals the pinned key in known-epochs.json",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Log entries",
+      "label": "Every entry has a leaf hash",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Log entries",
+      "label": "tree_position values are unique",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Log entries",
+      "label": "tree_position values are contiguous from 0",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Log entries",
+      "label": "Log order matches entry id order",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Log entries",
+      "label": "Timestamps never go backwards",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Log entries",
+      "label": "Leaf hash = SHA-256(0x00 || JCS(entry))",
+      "ok": true,
+      "detail": "402 entries",
+      "warn_only": false
+    },
+    {
+      "section": "Tree head",
+      "label": "Export root equals recomputed root",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Tree head",
+      "label": "Tree head signature verifies with the pinned key",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Tree head",
+      "label": "Tree head is the latest checkpoint",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Tree head",
+      "label": "Tree head root equals MTH of its tree size",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Tree head",
+      "label": "Reported current size equals the log",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Checkpoints",
+      "label": "Checkpoints published",
+      "ok": true,
+      "detail": "394",
+      "warn_only": false
+    },
+    {
+      "section": "Checkpoints",
+      "label": "Every root equals MTH of the log prefix",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Checkpoints",
+      "label": "Tree size never decreases",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Checkpoints",
+      "label": "Timestamps never go backwards",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Checkpoints",
+      "label": "Every tree size is within the log",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Checkpoints",
+      "label": "Every checkpoint chains to the previous one",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Checkpoints",
+      "label": "Every checkpoint_hash matches its contents",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Checkpoints",
+      "label": "Every checkpoint is signed",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Checkpoints",
+      "label": "Every signature verifies with the pinned key",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Stored consistency proofs",
+      "label": "Every consecutive pair has a stored proof",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Stored consistency proofs",
+      "label": "Every stored proof verifies (RFC 9162)",
+      "ok": true,
+      "detail": "393",
+      "warn_only": false
+    },
+    {
+      "section": "Stored consistency proofs",
+      "label": "Every stored proof equals RFC 6962 PROOF(m, D[n])",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Inclusion proofs",
+      "label": "Proofs checked",
+      "ok": true,
+      "detail": "25 of 402 entries",
+      "warn_only": false
+    },
+    {
+      "section": "Inclusion proofs",
+      "label": "Each proof is for the right entry and position",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Inclusion proofs",
+      "label": "Each proof's root is MTH(treeSize)",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Inclusion proofs",
+      "label": "Published siblings reach the root",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Inclusion proofs",
+      "label": "Each proof is a valid RFC 9162 audit path",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Inclusion proofs",
+      "label": "Each proof equals RFC 6962 PATH(m, D[n])",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Live consistency proofs",
+      "label": "Live proofs verify and equal PROOF(m, D[n])",
+      "ok": true,
+      "detail": "12 pairs",
+      "warn_only": false
+    },
+    {
+      "section": "Trust store release",
+      "label": "Manifest signature verifies with the pinned key",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Trust store release",
+      "label": "Manifest SHA-256 matches",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Trust store release",
+      "label": "Release checkpoint is a published checkpoint",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Trust store release",
+      "label": "Release is for the latest checkpoint",
+      "ok": true,
+      "detail": "release checkpoint 394, latest 394",
+      "warn_only": true
+    },
+    {
+      "section": "Trust store release",
+      "label": "Release time is the checkpoint time and counts match",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Trust store release",
+      "label": "No certificate whose evidence document is missing",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Trust store release",
+      "label": "No certificate whose evidence does not match its hash",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Trust store release",
+      "label": "No certificate whose PEM does not match its fingerprints",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Trust store release",
+      "label": "No certificate whose IP scope or trust purposes are not what its certificate says",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Trust store release",
+      "label": "No certificate whose evidence entry is not the log entry at its position",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Trust store release",
+      "label": "No certificate whose evidence entry does not match its leaf hash",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Trust store release",
+      "label": "No certificate whose evidence entry is not proven in the checkpoint",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Trust store release",
+      "label": "Every certificate has exactly one evidence document",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Trust store release",
+      "label": "contentHash is the PEM bundle's SHA-256",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Trust store release",
+      "label": "Every CA in the release is eligible according to the log",
+      "ok": true,
+      "detail": "2 CA(s)",
+      "warn_only": false
+    },
+    {
+      "section": "Trust store release",
+      "label": "Every CA the log makes eligible is in the release",
+      "ok": true,
+      "detail": "",
+      "warn_only": true
+    },
+    {
+      "section": "Trust store release",
+      "label": "Release is fresh (checkpoint within 48h)",
+      "ok": true,
+      "detail": "checkpoint is 9.2h old",
+      "warn_only": false
+    },
+    {
+      "section": "Trust store release",
+      "label": "Every CA's DNSSEC status is backed by its evidence",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Verification evidence",
+      "label": "Sampled checks with evidence",
+      "ok": true,
+      "detail": "0 of 25 sampled checks reference evidence",
+      "warn_only": false
+    },
+    {
+      "section": "History since last run",
+      "label": "No previous run to compare with",
+      "ok": true,
+      "detail": "this run's view is saved as the baseline",
+      "warn_only": false
+    },
+    {
+      "section": "Sigstore trust",
+      "label": "Rekor's served key is in Sigstore's TUF trusted root",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Rekor anchors",
+      "label": "Anchors checked this run",
+      "ok": true,
+      "detail": "394 new or re-checked, 0 already verified",
+      "warn_only": false
+    },
+    {
+      "section": "Rekor anchors",
+      "label": "Every checkpoint records a Rekor entry",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Rekor anchors",
+      "label": "Every entry can be fetched from Rekor",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Rekor anchors",
+      "label": "Rekor returns the recorded entry",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Rekor anchors",
+      "label": "Rekor logIndex matches the checkpoint",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Rekor anchors",
+      "label": "Entry UUID is its RFC 6962 leaf hash",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Rekor anchors",
+      "label": "Entry commits to the checkpoint hash",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Rekor anchors",
+      "label": "Entry carries the pinned log key",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Rekor anchors",
+      "label": "Entry signature verifies over the checkpoint",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Rekor anchors",
+      "label": "Entry's Rekor log is in the TUF trusted root",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Rekor anchors",
+      "label": "Rekor SignedEntryTimestamp verifies",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Rekor anchors",
+      "label": "Rekor inclusion proof verifies",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Rekor anchors",
+      "label": "Rekor tree head matches and verifies",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Rekor anchors",
+      "label": "No Rekor entry predates its checkpoint",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "RFC 3161 timestamps",
+      "label": "Every token verifies (OpenSSL) and none predates its checkpoint",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Epochs",
+      "label": "First checkpoint is the recorded genesis",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Epochs",
+      "label": "Every Rekor entry under the log key is a checkpoint or a declared retired entry",
+      "ok": true,
+      "detail": "462 indexed: 391 current, 71 retired",
+      "warn_only": false
+    },
+    {
+      "section": "Epochs",
+      "label": "Every checkpoint's entry appears in Rekor's search index",
+      "ok": false,
+      "detail": "3 missing (Rekor's index is best-effort; entries are verified by UUID above)",
+      "warn_only": true
+    }
+  ],
+  "failed": 0,
+  "warnings": 1
+}
