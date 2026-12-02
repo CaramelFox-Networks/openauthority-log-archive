@@ -1,10 +1,13 @@
 {
   "facts": {
-    "tree_size": 402,
-    "root": "91a48bd03949d18f4ecd40f372365a999bf0ed6a074c3aabf25066f1b27cb736",
-    "release_checkpoint": 394,
+    "tree_size": 404,
+    "root": "dc1619679c5020246123440b61c23e246254bc5087073dc0d04b3a05cf0168b7",
+    "release_checkpoint": 395,
     "release_dnssec": "2 proven, 0 partial, 0 none",
-    "rekor_skew": "median +0.1s, max +10.0s"
+    "dnssec_in_evidence": "8 AD-flagged, 8 with RRSIGs",
+    "dnssec_validation": "2 proven to the root, 0 signed without a recorded chain, 0 unsigned",
+    "previous_tree_size": 402,
+    "rekor_skew": "median -0.5s, max -0.5s"
   },
   "checks": [
     {
@@ -53,7 +56,7 @@
       "section": "Log entries",
       "label": "Leaf hash = SHA-256(0x00 || JCS(entry))",
       "ok": true,
-      "detail": "402 entries",
+      "detail": "404 entries",
       "warn_only": false
     },
     {
@@ -95,7 +98,7 @@
       "section": "Checkpoints",
       "label": "Checkpoints published",
       "ok": true,
-      "detail": "394",
+      "detail": "395",
       "warn_only": false
     },
     {
@@ -165,7 +168,7 @@
       "section": "Stored consistency proofs",
       "label": "Every stored proof verifies (RFC 9162)",
       "ok": true,
-      "detail": "393",
+      "detail": "394",
       "warn_only": false
     },
     {
@@ -179,7 +182,7 @@
       "section": "Inclusion proofs",
       "label": "Proofs checked",
       "ok": true,
-      "detail": "25 of 402 entries",
+      "detail": "27 of 404 entries",
       "warn_only": false
     },
     {
@@ -249,7 +252,7 @@
       "section": "Trust store release",
       "label": "Release is for the latest checkpoint",
       "ok": true,
-      "detail": "release checkpoint 394, latest 394",
+      "detail": "release checkpoint 395, latest 395",
       "warn_only": true
     },
     {
@@ -340,7 +343,7 @@
       "section": "Trust store release",
       "label": "Release is fresh (checkpoint within 48h)",
       "ok": true,
-      "detail": "checkpoint is 9.2h old",
+      "detail": "checkpoint is 9.5h old",
       "warn_only": false
     },
     {
@@ -354,14 +357,105 @@
       "section": "Verification evidence",
       "label": "Sampled checks with evidence",
       "ok": true,
-      "detail": "0 of 25 sampled checks reference evidence",
+      "detail": "2 of 26 sampled checks reference evidence",
+      "warn_only": false
+    },
+    {
+      "section": "Verification evidence",
+      "label": "No check whose evidence is not retrievable",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Verification evidence",
+      "label": "No check whose evidence does not match the hash in its entry",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Verification evidence",
+      "label": "No check whose evidence result differs from the entry",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Verification evidence",
+      "label": "No check whose evidence is for a different check",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Verification evidence",
+      "label": "No check whose evidence expects another certificate's record",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Verification evidence",
+      "label": "No check whose evidence expects another certificate's hash",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Verification evidence",
+      "label": "No check whose raw responses do not show 2 independent resolvers returning the record",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Verification evidence",
+      "label": "No check whose evidence's DNSSEC signatures do not validate to the root",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Verification evidence",
+      "label": "No check whose RDAP response does not contain the hash in its remarks",
+      "ok": true,
+      "detail": "",
       "warn_only": false
     },
     {
       "section": "History since last run",
-      "label": "No previous run to compare with",
+      "label": "Log did not shrink",
       "ok": true,
-      "detail": "this run's view is saved as the baseline",
+      "detail": "402 -> 404",
+      "warn_only": false
+    },
+    {
+      "section": "History since last run",
+      "label": "Previously seen root is still the root of that prefix",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "History since last run",
+      "label": "Live consistency proof 402 -> 404 verifies against the saved root",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "History since last run",
+      "label": "No previously seen checkpoint changed",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "History since last run",
+      "label": "No previously seen checkpoint disappeared",
+      "ok": true,
+      "detail": "",
       "warn_only": false
     },
     {
@@ -375,7 +469,7 @@
       "section": "Rekor anchors",
       "label": "Anchors checked this run",
       "ok": true,
-      "detail": "394 new or re-checked, 0 already verified",
+      "detail": "1 new or re-checked, 394 already verified",
       "warn_only": false
     },
     {
@@ -487,7 +581,7 @@
       "section": "Epochs",
       "label": "Every Rekor entry under the log key is a checkpoint or a declared retired entry",
       "ok": true,
-      "detail": "462 indexed: 391 current, 71 retired",
+      "detail": "463 indexed: 392 current, 71 retired",
       "warn_only": false
     },
     {
