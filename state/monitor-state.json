@@ -1623,14 +1623,26 @@
     "406": [
       "d8a0024d00f4666474e5de09d00c3635bc19982372a1e6d0d88599a403af64c9",
       "108e9186e8c5677ad15b795923d8b52fa2194068072fef9b84727e3436bd6e6674bfd37579e5c321"
+    ],
+    "407": [
+      "ece2d29957f01eaf3658a5f08962fd0f15a4e226817e070182e8d8603fa7a846",
+      "108e9186e8c5677a1a4b3c012fdde515b8a47ba66ca6b7864f7d638969a18b719edaa70719e60f64"
+    ],
+    "408": [
+      "80be8507af9e75a2ef90e7f9b5cc585c347f5622d8dbcdd7c33e80273e238897",
+      "108e9186e8c5677a37b8d8beebdda791c086b930d779d88657df9e2982d4a8e0a72cd6a232952a8c"
+    ],
+    "409": [
+      "acd38b983ebed5ddefb8f77305c50820a0d91188b62b7cc7d0a8a17dd159e19a",
+      "108e9186e8c5677ab9d77e821436bbfe5ff253d2743a1cfad89c2321887f2c1e78b4f2771bf6cc00"
     ]
   },
   "version": 1,
   "last_tree_head": {
-    "treeSize": 420,
-    "rootHash": "bb5f18e6e3e8ce1c1c736992a0740d8297a0a2567a0119da4a8e535314bf0679",
-    "timestamp": "2026-12-04T06:00:22.517Z",
-    "signature": "JW/a2i0Mj5GekYyQAuqe+vt1mNalKyEeVTeT8rXurycMikNNtTyUrzmxxNeu7ISFNnbOkhLN4aMC9F/9iLTbSg=="
+    "treeSize": 424,
+    "rootHash": "32bad7ac58a8d37b91970568da0cf53c3452d365cd7600900b6ad2e5925de027",
+    "timestamp": "2026-12-04T18:00:22.947Z",
+    "signature": "GVACibmDbP3P/oZzWo22VXca4cZJUhyac/jJndT8N+gcrVK8JyZ7lOIl/BSV7EsP5/ApB0l5zcMBuiQUvDYCNw=="
   },
   "seen_checkpoints": {
     "1": "02e255cfa34ab68649f62d409e32d47d7a013151d87d73f6361ccde50f6ba5cb",
@@ -2038,7 +2050,10 @@
     "403": "d1ce71ba2018e8db6da08bb414975a9a6baab1a85ce30695b7b3e9933ae643d9",
     "404": "5ea6d93733cad51b097bdde4365f7dd0a4c8e10470d0c3c4db52c2f4cb533a55",
     "405": "d42db419479e3f682f962138d3fbe255820082d648481453f99ed45fd2443da2",
-    "406": "d8a0024d00f4666474e5de09d00c3635bc19982372a1e6d0d88599a403af64c9"
+    "406": "d8a0024d00f4666474e5de09d00c3635bc19982372a1e6d0d88599a403af64c9",
+    "407": "ece2d29957f01eaf3658a5f08962fd0f15a4e226817e070182e8d8603fa7a846",
+    "408": "80be8507af9e75a2ef90e7f9b5cc585c347f5622d8dbcdd7c33e80273e238897",
+    "409": "acd38b983ebed5ddefb8f77305c50820a0d91188b62b7cc7d0a8a17dd159e19a"
   },
-  "last_run": "2026-12-04T08:09:21Z"
+  "last_run": "2026-12-04T21:12:12Z"
 }
