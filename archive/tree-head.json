@@ -1,13 +1,14 @@
 {
   "version": "1.0.0",
-  "treeSize": 424,
-  "rootHash": "32bad7ac58a8d37b91970568da0cf53c3452d365cd7600900b6ad2e5925de027",
-  "timestamp": "2026-12-04T18:00:22.947Z",
-  "previousSTH": "80be8507af9e75a2ef90e7f9b5cc585c347f5622d8dbcdd7c33e80273e238897",
-  "signature": "GVACibmDbP3P/oZzWo22VXca4cZJUhyac/jJndT8N+gcrVK8JyZ7lOIl/BSV7EsP5/ApB0l5zcMBuiQUvDYCNw==",
+  "treeSize": 426,
+  "rootHash": "23eb82fa10e53b5d839dbc66672b1954bb4914fae223f3e10f19923c1c5fdef4",
+  "timestamp": "2026-12-05T06:00:22.521Z",
+  "previousSTH": "04205a5fd981a36183782f90445ed9206f47b3a543dce189725c7ed18f0920f5",
+  "signature": "fXwOZBrEt0UJUKsEckgKGZ/soiCf8IGlJGMD43hT3oSiwZZAIBcAY5vyqZHFokRCNf6Zn97NM7MrFlgBMrPDSg==",
   "signatureAlgorithm": "ECDSA-P256-SHA256",
   "canonicalization": "RFC8785-JCS",
-  "checkpointId": 409,
-  "checkpointHash": "acd38b983ebed5ddefb8f77305c50820a0d91188b62b7cc7d0a8a17dd159e19a",
-  "currentTreeSize": 424
+  "checkpointId": 411,
+  "checkpointHash": "8cdfc562f9a199b3e4284cf9577e91defe0c30edf7d5c835f9b643ad3b940a3d",
+  "note": "tlog.openauthority.dev\n426\nI+uC+hDlO12DnbxmZysZVLtJFPriI/PhDxmSPBxf3vQ=\n\n— tlog.openauthority.dev GAhmLTBGAiEAnFKaLC54dtB0NqSZZvrt1UEmBEdOKGNe/or10myR5YECIQDOIpbWLhDzMVdR4p3WpX327ZNaVsOmzc+lgK1hkJen/g==\n",
+  "currentTreeSize": 426
 }

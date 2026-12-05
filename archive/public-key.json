@@ -4,5 +4,7 @@
   "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAErVoA3JtWyNrsWX0Nw2iOKO0xKXlbZBnwDj/qIXp7ApMevGCK+kAKCaHmKL5XFpP/x5VuR0QnNDBIC7yyIIW/qg==",
   "canonicalization": "RFC8785-JCS",
   "signatureAlgorithm": "ECDSA-P256-SHA256",
-  "usage": "Verify signatures on tree heads, checkpoints, manifests, and snapshots"
+  "usage": "Verify signatures on tree heads, checkpoints, manifests, and snapshots",
+  "tlogOrigin": "tlog.openauthority.dev",
+  "noteVerifierKey": "tlog.openauthority.dev+1808662d+AjBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABK1aANybVsja7Fl9DcNojijtMSl5W2QZ8A4/6iF6ewKTHrxgivpACgmh5ii+VxaT/8eVbkdEJzQwSAu8siCFv6o="
 }
