@@ -1,11 +1,11 @@
-tree_size: 430
-root: 9511e92bc880eea2972327c01ebb74dbfa0be6fa879b1be403c2d78948bc9506
-release_checkpoint: 414
+tree_size: 432
+root: 004c63e554a79474523938943ae5c4cd99c4519359b0124155a6ff5b6bb08d80
+release_checkpoint: 416
 release_dnssec: 2 proven, 0 partial, 0 none
-dnssec_in_evidence: 35 AD-flagged, 35 with RRSIGs
-dnssec_validation: 9 proven to the root, 0 signed without a recorded chain, 0 unsigned
-previous_tree_size: 426
-rekor_skew: median -0.1s, max +0.2s
+dnssec_in_evidence: 18 AD-flagged, 18 with RRSIGs
+dnssec_validation: 5 proven to the root, 0 signed without a recorded chain, 0 unsigned
+previous_tree_size: 430
+rekor_skew: median +0.7s, max +0.7s
 
 == Log key ==
   [PASS] Published key equals the pinned key in known-epochs.json
@@ -16,7 +16,7 @@ rekor_skew: median -0.1s, max +0.2s
   [PASS] tree_position values are contiguous from 0
   [PASS] Log order matches entry id order
   [PASS] Timestamps never go backwards
-  [PASS] Leaf hash = SHA-256(0x00 || JCS(entry)) — 430 entries
+  [PASS] Leaf hash = SHA-256(0x00 || JCS(entry)) — 432 entries
 
 == Tree head ==
   [PASS] Export root equals recomputed root
@@ -26,7 +26,7 @@ rekor_skew: median -0.1s, max +0.2s
   [PASS] Reported current size equals the log
 
 == Checkpoints ==
-  [PASS] Checkpoints published — 414
+  [PASS] Checkpoints published — 416
   [PASS] Every root equals MTH of the log prefix
   [PASS] Tree size never decreases
   [PASS] Timestamps never go backwards
@@ -38,11 +38,11 @@ rekor_skew: median -0.1s, max +0.2s
 
 == Stored consistency proofs ==
   [PASS] Every consecutive pair has a stored proof
-  [PASS] Every stored proof verifies (RFC 9162) — 413
+  [PASS] Every stored proof verifies (RFC 9162) — 415
   [PASS] Every stored proof equals RFC 6962 PROOF(m, D[n])
 
 == Inclusion proofs ==
-  [PASS] Proofs checked — 29 of 430 entries
+  [PASS] Proofs checked — 27 of 432 entries
   [PASS] Each proof is for the right entry and position
   [PASS] Each proof's root is MTH(treeSize)
   [PASS] Published siblings reach the root
@@ -56,7 +56,7 @@ rekor_skew: median -0.1s, max +0.2s
   [PASS] Manifest signature verifies with the pinned key
   [PASS] Manifest SHA-256 matches
   [PASS] Release checkpoint is a published checkpoint
-  [PASS] Release is for the latest checkpoint — release checkpoint 414, latest 414
+  [PASS] Release is for the latest checkpoint — release checkpoint 416, latest 416
   [PASS] Release time is the checkpoint time and counts match
   [PASS] No certificate whose evidence document is missing
   [PASS] No certificate whose evidence does not match its hash
@@ -70,14 +70,14 @@ rekor_skew: median -0.1s, max +0.2s
   [PASS] contentHash is the PEM bundle's SHA-256
   [PASS] Every CA in the release is eligible according to the log — 2 CA(s)
   [PASS] Every CA the log makes eligible is in the release
-  [PASS] Release is fresh (checkpoint within 48h) — checkpoint is 2.9h old
+  [PASS] Release is fresh (checkpoint within 48h) — checkpoint is 2.2h old
   [PASS] Every CA's DNSSEC status is backed by its evidence
 
 == Re-enrollments ==
   [PASS] Every re-enrollment keeps the key, proves it holds it, and only narrows the constraints — 1 re-enrollment(s)
 
 == Verification evidence ==
-  [PASS] Sampled checks with evidence — 9 of 29 sampled checks reference evidence
+  [PASS] Sampled checks with evidence — 5 of 26 sampled checks reference evidence
   [PASS] No check whose evidence is not retrievable
   [PASS] No check whose evidence does not match the hash in its entry
   [PASS] No check whose evidence result differs from the entry
@@ -89,9 +89,9 @@ rekor_skew: median -0.1s, max +0.2s
   [PASS] No check whose RDAP response does not contain the hash in its remarks
 
 == History since last run ==
-  [PASS] Log did not shrink — 426 -> 430
+  [PASS] Log did not shrink — 430 -> 432
   [PASS] Previously seen root is still the root of that prefix
-  [PASS] Live consistency proof 426 -> 430 verifies against the saved root
+  [PASS] Live consistency proof 430 -> 432 verifies against the saved root
   [PASS] No previously seen checkpoint changed
   [PASS] No previously seen checkpoint disappeared
 
@@ -99,7 +99,7 @@ rekor_skew: median -0.1s, max +0.2s
   [PASS] Rekor's served key is in Sigstore's TUF trusted root
 
 == Rekor anchors ==
-  [PASS] Anchors checked this run — 3 new or re-checked, 411 already verified
+  [PASS] Anchors checked this run — 2 new or re-checked, 414 already verified
   [PASS] Every checkpoint records a Rekor entry
   [PASS] Every entry can be fetched from Rekor
   [PASS] Rekor returns the recorded entry
@@ -119,7 +119,7 @@ rekor_skew: median -0.1s, max +0.2s
 
 == Epochs ==
   [PASS] First checkpoint is the recorded genesis
-  [PASS] Every Rekor entry under the log key is a checkpoint or a declared retired entry — 482 indexed: 411 current, 71 retired
+  [PASS] Every Rekor entry under the log key is a checkpoint or a declared retired entry — 484 indexed: 413 current, 71 retired
   [WARN] Every checkpoint's entry appears in Rekor's search index — 3 missing (Rekor's index is best-effort; entries are verified by UUID above)
 
 84/85 checks passed, 1 warning(s)
