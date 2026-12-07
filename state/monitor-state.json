@@ -1675,14 +1675,22 @@
     "419": [
       "2b59227afb564fd2de0f15fded0623a9455580ed666df72382d786afbc34bf01",
       "108e9186e8c5677a9232de3aa28a0ea36a3931c69942c4e1e54a5a4e691f58866f9632d77d1879ea"
+    ],
+    "420": [
+      "0d0d13d9c88161882d5cc266039880b7649f5018858ff245620c42c2bf4812d5",
+      "108e9186e8c5677a7de894b254ef57076c38022d843f9bbb640b682a3502349edaaf1d3df36b0938"
+    ],
+    "421": [
+      "65d8c0c1ad2f43abf183dbd96980664e2a0e45c48af22c91772165d42b534640",
+      "108e9186e8c5677a39bd339c2769ebff4c83704a13bf15a62c6f125af5264d6e7c7536e2bc9a3a0c"
     ]
   },
   "version": 1,
   "last_tree_head": {
-    "treeSize": 436,
-    "rootHash": "b692eae115e834a8c6bde63811663ebefa19eee9a4806d1ab38541b7a89f2e67",
-    "timestamp": "2026-12-06T18:00:21.959Z",
-    "signature": "e1VpIY0wM4k7N/otjEiNRs3HtXSL9hdFNZnR7TykhTjOOFU9wb8ZSFvVySjmUa639H2gdeV+woVjNvAT+y26mw=="
+    "treeSize": 438,
+    "rootHash": "6333957f70607fd2f2ceed61c5cacafd9b46611d509dc3f9ce7d938b0c4d38f8",
+    "timestamp": "2026-12-07T06:00:21.815Z",
+    "signature": "gyafVwNKOrLQcvZywRYgbQlXTiasieSSll5ljJR0gIuRfdBGtp2gCut9gmt9WGhJBgnRhPzkHiwcQQ4arq/SaA=="
   },
   "seen_checkpoints": {
     "1": "02e255cfa34ab68649f62d409e32d47d7a013151d87d73f6361ccde50f6ba5cb",
@@ -2103,7 +2111,9 @@
     "416": "80a8cbc003def72df4a68d6fc5352c69b8285537477914dfee51acfd31df2684",
     "417": "a99d7fd9bbaecc6b65cd9ea6bb6d9e1a88907e915060daf6badd8c974f5fda4c",
     "418": "4603f7f1c1b33d010b90b081554b94ed4fec03ed1d25310b2b6faee31f8cbad7",
-    "419": "2b59227afb564fd2de0f15fded0623a9455580ed666df72382d786afbc34bf01"
+    "419": "2b59227afb564fd2de0f15fded0623a9455580ed666df72382d786afbc34bf01",
+    "420": "0d0d13d9c88161882d5cc266039880b7649f5018858ff245620c42c2bf4812d5",
+    "421": "65d8c0c1ad2f43abf183dbd96980664e2a0e45c48af22c91772165d42b534640"
   },
-  "last_run": "2026-12-06T20:56:35Z"
+  "last_run": "2026-12-07T08:56:14Z"
 }
