@@ -1,0 +1,13 @@
+# Actions are pinned to commit SHAs; Dependabot updates the SHA and its version comment together. The cooldown keeps
+# it from proposing a version until it has been public for two weeks, as in the OpenAuthority repository.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    groups:
+      actions:
+        patterns: ["*"]

@@ -1,16 +1,21 @@
 name: Transparency archive
 
-# Every 6 hours: fetch the OpenAuthority log, its checkpoints, the current trust
+# Hourly: fetch the OpenAuthority log, its checkpoints, the current trust
 # store release and the evidence behind each check; verify all of it with the
 # independent monitor; commit what changed together with the monitor's state.
 #
 # The committed state (state/monitor-state.json) is what lets each run detect a
 # rewritten history: it holds the last verified tree head and every checkpoint
 # seen. The monitor only advances it after a run in which every check passed.
+#
+# GitHub runs scheduled workflows on a best-effort basis: runs start late or are
+# skipped (the old 6-hourly schedule ran about 1.5 times a day), so this asks
+# for one an hour. The monitor warns when the last passing run in the state is
+# more than 12 hours old.
 
 on:
   schedule:
-    - cron: "41 */6 * * *"   # off the top of the hour, when GitHub delays scheduled runs most
+    - cron: "41 * * * *"   # off the top of the hour, when GitHub delays scheduled runs most
   workflow_dispatch:
 
 permissions:
@@ -45,6 +50,22 @@ jobs:
       - name: Fetch the log
         run: scripts/fetch.sh archive
 
+      # A checkpoint file may change (new API fields, a retried anchor, a backfilled
+      # proof), but never what the checkpoint signs. A rewrite is committed like
+      # everything else, so the evidence is kept, and then fails the workflow.
+      - name: Check that no checkpoint was rewritten
+        id: checkpoints
+        run: |
+          set +e
+          scripts/check-checkpoints.sh archive/checkpoints 2> checkpoint-rewrites.txt
+          code=$?
+          cat checkpoint-rewrites.txt
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" != 0 ]; then
+            { echo '### Rewritten checkpoints'; echo '```'; cat checkpoint-rewrites.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit 0
+
       - name: Verify with the independent monitor
         id: monitor
         run: |
@@ -52,7 +73,8 @@ jobs:
           mkdir -p state
           python .monitor/monitor/oa_monitor.py \
             --state state/monitor-state.json --report state/monitor-report.json \
-            --epochs .monitor/monitor/known-epochs.json | tee state/monitor-output.txt
+            --epochs .monitor/monitor/known-epochs.json \
+            --mirror https://tlog.openauthority.dev | tee state/monitor-output.txt
           code=${PIPESTATUS[0]}
           echo "code=$code" >> "$GITHUB_OUTPUT"
           { echo '```'; cat state/monitor-output.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
@@ -66,6 +88,7 @@ jobs:
         if: steps.monitor.outputs.code != '2'
         env:
           CODE: ${{ steps.monitor.outputs.code }}
+          REWRITTEN: ${{ steps.checkpoints.outputs.code }}
         run: |
           cp archive/snapshot.json openauthority-snapshot.json   # kept at its old path for existing readers
           git config user.name "github-actions[bot]"
@@ -76,14 +99,17 @@ jobs:
             exit 0
           fi
           status=$([ "$CODE" = "0" ] && echo "verified" || echo "MONITOR FAILED")
+          [ "$REWRITTEN" = "0" ] || status="CHECKPOINT REWRITTEN, $status"
           cp=$(jq -r '.checkpointId' archive/tree-head.json)
           size=$(jq -r '.currentTreeSize' archive/tree-head.json)
           git commit -q -m "archive: checkpoint $cp, log size $size, $status ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
-      - name: Release each new verified checkpoint
-        if: steps.monitor.outputs.code == '0'
+      # At most one release a day (the log checkpoints about hourly): the latest
+      # verified checkpoint, once the last release is 24 hours old.
+      - name: Release the latest verified checkpoint, daily
+        if: steps.monitor.outputs.code == '0' && steps.checkpoints.outputs.code == '0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -92,13 +118,23 @@ jobs:
           if gh release view "$tag" >/dev/null 2>&1; then
             exit 0
           fi
+          last=$(gh release list --limit 1 --json createdAt --jq '.[0].createdAt // empty')
+          if [ -n "$last" ] && [ $(( $(date -u +%s) - $(date -u -d "$last" +%s) )) -lt 86400 ]; then
+            echo "Last release $last is less than a day old"
+            exit 0
+          fi
           tar -czf archive.tar.gz archive
           gh release create "$tag" archive.tar.gz archive/snapshot.json state/monitor-report.json \
             --title "Checkpoint $cp" \
             --notes "OpenAuthority log at checkpoint $cp ($(jq -r '.treeSize' archive/tree-head.json) entries), verified by the independent monitor. archive.tar.gz holds the full log, every checkpoint and the evidence behind each check."
 
       - name: Fail if the log did not verify
-        if: steps.monitor.outputs.code != '0'
+        if: steps.monitor.outputs.code != '0' || steps.checkpoints.outputs.code != '0'
         run: |
-          echo "::error::The monitor exited with ${{ steps.monitor.outputs.code }} (1: a check failed, 2: data could not be fetched). See the summary."
+          if [ "${{ steps.checkpoints.outputs.code }}" != "0" ]; then
+            echo "::error::A checkpoint already in the archive was rewritten. See the summary."
+          fi
+          if [ "${{ steps.monitor.outputs.code }}" != "0" ]; then
+            echo "::error::The monitor exited with ${{ steps.monitor.outputs.code }} (1: a check failed, 2: data could not be fetched). See the summary."
+          fi
           exit 1
