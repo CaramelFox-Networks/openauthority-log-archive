@@ -1,13 +1,13 @@
 {
   "facts": {
-    "tree_size": 438,
-    "root": "6333957f70607fd2f2ceed61c5cacafd9b46611d509dc3f9ce7d938b0c4d38f8",
-    "release_checkpoint": 421,
+    "tree_size": 443,
+    "root": "2b1cfb6700b0fdf5dbb89fd4ba98b7308a9438014e3efb0aa3d8585d0523bbeb",
+    "release_checkpoint": 425,
     "release_dnssec": "2 proven, 0 partial, 0 none",
-    "dnssec_in_evidence": "10 AD-flagged, 10 with RRSIGs",
-    "dnssec_validation": "3 proven to the root, 0 signed without a recorded chain, 0 unsigned",
-    "previous_tree_size": 436,
-    "rekor_skew": "median +0.3s, max +0.3s"
+    "dnssec_in_evidence": "22 AD-flagged, 22 with RRSIGs",
+    "dnssec_validation": "6 proven to the root, 0 signed without a recorded chain, 0 unsigned",
+    "previous_tree_size": 438,
+    "rekor_skew": "median -0.3s, max -0.2s"
   },
   "checks": [
     {
@@ -56,7 +56,7 @@
       "section": "Log entries",
       "label": "Leaf hash = SHA-256(0x00 || JCS(entry))",
       "ok": true,
-      "detail": "438 entries",
+      "detail": "443 entries",
       "warn_only": false
     },
     {
@@ -98,7 +98,7 @@
       "section": "Checkpoints",
       "label": "Checkpoints published",
       "ok": true,
-      "detail": "421",
+      "detail": "425",
       "warn_only": false
     },
     {
@@ -168,7 +168,7 @@
       "section": "Stored consistency proofs",
       "label": "Every stored proof verifies (RFC 9162)",
       "ok": true,
-      "detail": "420",
+      "detail": "424",
       "warn_only": false
     },
     {
@@ -182,7 +182,7 @@
       "section": "Inclusion proofs",
       "label": "Proofs checked",
       "ok": true,
-      "detail": "27 of 438 entries",
+      "detail": "30 of 443 entries",
       "warn_only": false
     },
     {
@@ -252,7 +252,7 @@
       "section": "Trust store release",
       "label": "Release is for the latest checkpoint",
       "ok": true,
-      "detail": "release checkpoint 421, latest 421",
+      "detail": "release checkpoint 425, latest 425",
       "warn_only": true
     },
     {
@@ -350,7 +350,7 @@
       "section": "Trust store release",
       "label": "Release is fresh (checkpoint within 48h)",
       "ok": true,
-      "detail": "checkpoint is 2.9h old",
+      "detail": "checkpoint is 2.6h old",
       "warn_only": false
     },
     {
@@ -371,7 +371,7 @@
       "section": "Verification evidence",
       "label": "Sampled checks with evidence",
       "ok": true,
-      "detail": "3 of 25 sampled checks reference evidence",
+      "detail": "8 of 30 sampled checks reference evidence",
       "warn_only": false
     },
     {
@@ -441,7 +441,7 @@
       "section": "History since last run",
       "label": "Log did not shrink",
       "ok": true,
-      "detail": "436 -> 438",
+      "detail": "438 -> 443",
       "warn_only": false
     },
     {
@@ -453,7 +453,7 @@
     },
     {
       "section": "History since last run",
-      "label": "Live consistency proof 436 -> 438 verifies against the saved root",
+      "label": "Live consistency proof 438 -> 443 verifies against the saved root",
       "ok": true,
       "detail": "",
       "warn_only": false
@@ -483,7 +483,7 @@
       "section": "Rekor anchors",
       "label": "Anchors checked this run",
       "ok": true,
-      "detail": "2 new or re-checked, 419 already verified",
+      "detail": "4 new or re-checked, 421 already verified",
       "warn_only": false
     },
     {
@@ -595,7 +595,7 @@
       "section": "Epochs",
       "label": "Every Rekor entry under the log key is a checkpoint or a declared retired entry",
       "ok": true,
-      "detail": "489 indexed: 418 current, 71 retired",
+      "detail": "493 indexed: 422 current, 71 retired",
       "warn_only": false
     },
     {

@@ -1683,14 +1683,30 @@
     "421": [
       "65d8c0c1ad2f43abf183dbd96980664e2a0e45c48af22c91772165d42b534640",
       "108e9186e8c5677a39bd339c2769ebff4c83704a13bf15a62c6f125af5264d6e7c7536e2bc9a3a0c"
+    ],
+    "422": [
+      "c1be7e85b0e05cfcb5cc6a7c43917497b3a56342191984a1b9f799ef30d78567",
+      "108e9186e8c5677aee211dbb83bc8bdb7a3b63829539a29341048cf82ad5bebb9b6260dfa4393d3c"
+    ],
+    "423": [
+      "5d0fe508ac1360f9c32d54bf09ed82d3bb8214e752209222f8c99ed62e0b692a",
+      "108e9186e8c5677ac499c33fa4c121fa28dc207c570dbd5b05c9c3fb2ee8e7219721c25dcad39840"
+    ],
+    "424": [
+      "b48fd3c29d10fa22def31411bb2d0943535c2d4399f60e552bc3f5b2c2de7ed0",
+      "108e9186e8c5677a6448f8866db05e7c02b0c3c60fabda3c238a6a3c084b6485daee82dec3d0708d"
+    ],
+    "425": [
+      "3c96fe999d6454fabd06d2532ea798878ae7526679b5c81ad4f8c29e89fe0d18",
+      "108e9186e8c5677ae897424df410d1f89569f6a819704118f4875151f3df2ca4dca2c62472ffca6c"
     ]
   },
   "version": 1,
   "last_tree_head": {
-    "treeSize": 438,
-    "rootHash": "6333957f70607fd2f2ceed61c5cacafd9b46611d509dc3f9ce7d938b0c4d38f8",
-    "timestamp": "2026-12-07T06:00:21.815Z",
-    "signature": "gyafVwNKOrLQcvZywRYgbQlXTiasieSSll5ljJR0gIuRfdBGtp2gCut9gmt9WGhJBgnRhPzkHiwcQQ4arq/SaA=="
+    "treeSize": 443,
+    "rootHash": "2b1cfb6700b0fdf5dbb89fd4ba98b7308a9438014e3efb0aa3d8585d0523bbeb",
+    "timestamp": "2026-12-08T00:00:21.329Z",
+    "signature": "MI1LPuRoLzPBgm0G2aPEhPUjMTZLw3sLm6NR2z/S3W7SBzYZZvJKnA7wIeMOKuh6hDIRclF+24H/FoMoZ6u52g=="
   },
   "seen_checkpoints": {
     "1": "02e255cfa34ab68649f62d409e32d47d7a013151d87d73f6361ccde50f6ba5cb",
@@ -2113,7 +2129,11 @@
     "418": "4603f7f1c1b33d010b90b081554b94ed4fec03ed1d25310b2b6faee31f8cbad7",
     "419": "2b59227afb564fd2de0f15fded0623a9455580ed666df72382d786afbc34bf01",
     "420": "0d0d13d9c88161882d5cc266039880b7649f5018858ff245620c42c2bf4812d5",
-    "421": "65d8c0c1ad2f43abf183dbd96980664e2a0e45c48af22c91772165d42b534640"
+    "421": "65d8c0c1ad2f43abf183dbd96980664e2a0e45c48af22c91772165d42b534640",
+    "422": "c1be7e85b0e05cfcb5cc6a7c43917497b3a56342191984a1b9f799ef30d78567",
+    "423": "5d0fe508ac1360f9c32d54bf09ed82d3bb8214e752209222f8c99ed62e0b692a",
+    "424": "b48fd3c29d10fa22def31411bb2d0943535c2d4399f60e552bc3f5b2c2de7ed0",
+    "425": "3c96fe999d6454fabd06d2532ea798878ae7526679b5c81ad4f8c29e89fe0d18"
   },
-  "last_run": "2026-12-07T08:56:14Z"
+  "last_run": "2026-12-08T02:34:49Z"
 }
