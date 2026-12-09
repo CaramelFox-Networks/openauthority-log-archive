@@ -1,18 +1,26 @@
 {
   "facts": {
-    "tree_size": 443,
-    "root": "2b1cfb6700b0fdf5dbb89fd4ba98b7308a9438014e3efb0aa3d8585d0523bbeb",
-    "release_checkpoint": 425,
-    "release_dnssec": "2 proven, 0 partial, 0 none",
-    "dnssec_in_evidence": "22 AD-flagged, 22 with RRSIGs",
-    "dnssec_validation": "6 proven to the root, 0 signed without a recorded chain, 0 unsigned",
-    "previous_tree_size": 438,
-    "rekor_skew": "median -0.3s, max -0.2s"
+    "tree_size": 451,
+    "root": "4283b39801c1e0a83176bf6837108c56478d47525e2fca5821526e19f454a007",
+    "release_checkpoint": 431,
+    "release_dnssec": "1 proven, 0 partial, 1 none",
+    "dnssec_in_evidence": "36 AD-flagged, 36 with RRSIGs",
+    "dnssec_validation": "7 proven to the root, 2 validated through a weak algorithm in their own zones, 0 signed without a recorded chain, 0 unsigned",
+    "previous_tree_size": 443,
+    "hours_since_last_passing_run": 22.9,
+    "rekor_skew": "median +0.1s, max +0.5s"
   },
   "checks": [
     {
       "section": "Log key",
       "label": "Published key equals the pinned key in known-epochs.json",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Log key",
+      "label": "Hybrid log keys equal the pinned keys in known-epochs.json",
       "ok": true,
       "detail": "",
       "warn_only": false
@@ -56,7 +64,7 @@
       "section": "Log entries",
       "label": "Leaf hash = SHA-256(0x00 || JCS(entry))",
       "ok": true,
-      "detail": "443 entries",
+      "detail": "451 entries",
       "warn_only": false
     },
     {
@@ -68,7 +76,7 @@
     },
     {
       "section": "Tree head",
-      "label": "Tree head signature verifies with the pinned key",
+      "label": "Tree head signatures verify with the pinned hybrid keys",
       "ok": true,
       "detail": "",
       "warn_only": false
@@ -98,7 +106,7 @@
       "section": "Checkpoints",
       "label": "Checkpoints published",
       "ok": true,
-      "detail": "425",
+      "detail": "431",
       "warn_only": false
     },
     {
@@ -158,6 +166,41 @@
       "warn_only": false
     },
     {
+      "section": "Checkpoints",
+      "label": "Every checkpoint from the key transition on is signed with the hybrid keys",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Checkpoints",
+      "label": "Every hybrid signature verifies with the pinned hybrid keys",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Checkpoints",
+      "label": "No checkpoint after the key transition is signed with P-256",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Checkpoints",
+      "label": "The key transition checkpoint is also signed with the P-256 key",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Checkpoints",
+      "label": "The key transition is the one pinned in known-epochs.json",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
       "section": "Stored consistency proofs",
       "label": "Every consecutive pair has a stored proof",
       "ok": true,
@@ -168,7 +211,7 @@
       "section": "Stored consistency proofs",
       "label": "Every stored proof verifies (RFC 9162)",
       "ok": true,
-      "detail": "424",
+      "detail": "430",
       "warn_only": false
     },
     {
@@ -182,7 +225,7 @@
       "section": "Inclusion proofs",
       "label": "Proofs checked",
       "ok": true,
-      "detail": "30 of 443 entries",
+      "detail": "33 of 451 entries",
       "warn_only": false
     },
     {
@@ -229,7 +272,7 @@
     },
     {
       "section": "Trust store release",
-      "label": "Manifest signature verifies with the pinned key",
+      "label": "Manifest signatures verify with the pinned hybrid keys",
       "ok": true,
       "detail": "",
       "warn_only": false
@@ -252,7 +295,7 @@
       "section": "Trust store release",
       "label": "Release is for the latest checkpoint",
       "ok": true,
-      "detail": "release checkpoint 425, latest 425",
+      "detail": "release checkpoint 431, latest 431",
       "warn_only": true
     },
     {
@@ -286,6 +329,13 @@
     {
       "section": "Trust store release",
       "label": "No certificate whose certificate is not a root that signed itself",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Trust store release",
+      "label": "No certificate whose key or signature algorithm the CA policy does not accept",
       "ok": true,
       "detail": "",
       "warn_only": false
@@ -350,7 +400,7 @@
       "section": "Trust store release",
       "label": "Release is fresh (checkpoint within 48h)",
       "ok": true,
-      "detail": "checkpoint is 2.6h old",
+      "detail": "checkpoint is 0.9h old",
       "warn_only": false
     },
     {
@@ -359,6 +409,13 @@
       "ok": true,
       "detail": "",
       "warn_only": false
+    },
+    {
+      "section": "Trust store release",
+      "label": "No proven domain relies on a weak DNSSEC algorithm (at its TLD or root)",
+      "ok": false,
+      "detail": "CA 3 caramelfox.net: net: ECDSA P-256 (alg 13)",
+      "warn_only": true
     },
     {
       "section": "Re-enrollments",
@@ -371,7 +428,7 @@
       "section": "Verification evidence",
       "label": "Sampled checks with evidence",
       "ok": true,
-      "detail": "8 of 30 sampled checks reference evidence",
+      "detail": "11 of 30 sampled checks reference evidence",
       "warn_only": false
     },
     {
@@ -441,7 +498,7 @@
       "section": "History since last run",
       "label": "Log did not shrink",
       "ok": true,
-      "detail": "438 -> 443",
+      "detail": "443 -> 451",
       "warn_only": false
     },
     {
@@ -453,7 +510,7 @@
     },
     {
       "section": "History since last run",
-      "label": "Live consistency proof 438 -> 443 verifies against the saved root",
+      "label": "Live consistency proof 443 -> 451 verifies against the saved root",
       "ok": true,
       "detail": "",
       "warn_only": false
@@ -473,6 +530,48 @@
       "warn_only": false
     },
     {
+      "section": "History since last run",
+      "label": "The last passing run was within 12h",
+      "ok": false,
+      "detail": "22.9h ago (2026-12-08T02:34:49Z)",
+      "warn_only": true
+    },
+    {
+      "section": "Static mirror",
+      "label": "Mirror checkpoint is signed by the log key, and its tiles and entries reproduce its root",
+      "ok": true,
+      "detail": "size 451",
+      "warn_only": false
+    },
+    {
+      "section": "Static mirror",
+      "label": "Mirror's tree is a prefix of the API's log",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Static mirror",
+      "label": "Every mirror entry is the API's entry at that position",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Static mirror",
+      "label": "Mirror checkpoint is one of the log's published checkpoints",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Static mirror",
+      "label": "Mirror is at the latest checkpoint",
+      "ok": true,
+      "detail": "",
+      "warn_only": true
+    },
+    {
       "section": "Sigstore trust",
       "label": "Rekor's served key is in Sigstore's TUF trusted root",
       "ok": true,
@@ -483,7 +582,7 @@
       "section": "Rekor anchors",
       "label": "Anchors checked this run",
       "ok": true,
-      "detail": "4 new or re-checked, 421 already verified",
+      "detail": "6 new or re-checked, 425 already verified",
       "warn_only": false
     },
     {
@@ -595,7 +694,7 @@
       "section": "Epochs",
       "label": "Every Rekor entry under the log key is a checkpoint or a declared retired entry",
       "ok": true,
-      "detail": "493 indexed: 422 current, 71 retired",
+      "detail": "499 indexed: 428 current, 71 retired",
       "warn_only": false
     },
     {
@@ -607,5 +706,5 @@
     }
   ],
   "failed": 0,
-  "warnings": 1
+  "warnings": 3
 }
