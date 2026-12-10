@@ -6341,12 +6341,68 @@
       "tree_position": 452,
       "subject": "C=US, ST=New York, O=K3JDG, OU=K3JDG Certificate Authority, CN=K3JDG Root CA",
       "fingerprint_sha256": "b572c7252d87c8dc67a75396951f993cc8da10ba8c032e55a009239a20624849"
+    },
+    {
+      "id": 454,
+      "ca_id": 3,
+      "check_type": "dns",
+      "target": "caramelfox.net",
+      "success": true,
+      "details": "Verified [evidence sha256:a814a013162e5910d12996eafafb2cfe8f700d90daf204cc2360af881818a197]",
+      "checked_at": "2026-12-09T15:00:23.836Z",
+      "nonce": "5d737bd73d8d99ffe020d6c2fdf875e7",
+      "leaf_hash": "656452c57679a4d46a3560a611c14e308e04ec61f4c881e75f59240d674fc6d7",
+      "tree_position": 453,
+      "subject": "C=US, ST=New York, O=CaramelFox Networks LLC, OU=CaramelFox Networks Certificate Authority, CN=CaramelFox Networks Root CA",
+      "fingerprint_sha256": "8cb74bae1e0a9629a8b473882f4f400b3cacd87a123a00ac69754162609b7e35"
+    },
+    {
+      "id": 455,
+      "ca_id": 2,
+      "check_type": "dns",
+      "target": "winterfox.tech",
+      "success": true,
+      "details": "Verified [evidence sha256:2d64e127d170dae97a86ff752dd74e42248f9cdcfa148619e5a530ffd8509a2a]",
+      "checked_at": "2026-12-09T17:30:25.750Z",
+      "nonce": "4d7e109cd79d0d7a20ac34b8d5a901a1",
+      "leaf_hash": "0b29ec1da2f1afbfeef588b2f7dc554c510b0b9ec3a7f9288bceb5b6a39c1774",
+      "tree_position": 454,
+      "subject": "C=US, ST=CA, L=Aptos, O=WinterFox, OU=WinterFox Certificate Authority, CN=WinterFox Root CA, E=abuse@winterfox.tech",
+      "fingerprint_sha256": "bff7aa3b2193b5988ca7d1091524593784d444789e7d0d9df4f30ef42281618e"
+    },
+    {
+      "id": 456,
+      "ca_id": 4,
+      "check_type": "dns",
+      "target": "k3jdg.com",
+      "success": true,
+      "details": "Verified [evidence sha256:ff01aa21a2664636482f379e2a5d9deda017245fc19ea5d6a83683bbf8d78812]",
+      "checked_at": "2026-12-09T18:00:25.126Z",
+      "nonce": "e96cbb7e3dd7d5b940826b9f4de4eb4d",
+      "leaf_hash": "960a6fcfedc697f35991137180f33ae314b87e448771aec6133c625c89378365",
+      "tree_position": 455,
+      "subject": "C=US, ST=New York, O=K3JDG, OU=K3JDG Certificate Authority, CN=K3JDG Root CA",
+      "fingerprint_sha256": "b572c7252d87c8dc67a75396951f993cc8da10ba8c032e55a009239a20624849"
+    },
+    {
+      "id": 457,
+      "ca_id": 4,
+      "check_type": "dns",
+      "target": "k3jdg.com",
+      "success": true,
+      "details": "Verified [evidence sha256:341e4d231b2a5d58a497daad2479d2b5990d364d223a07cdf6c32d4c76d3fea7]",
+      "checked_at": "2026-12-10T00:00:24.065Z",
+      "nonce": "af529c314a40ca34d6bd335151342f47",
+      "leaf_hash": "245d77055be2d67f9ddd186b48ff69d7c984582d77f5974df3f9378f0e58a095",
+      "tree_position": 456,
+      "subject": "C=US, ST=New York, O=K3JDG, OU=K3JDG Certificate Authority, CN=K3JDG Root CA",
+      "fingerprint_sha256": "b572c7252d87c8dc67a75396951f993cc8da10ba8c032e55a009239a20624849"
     }
   ],
-  "total": 453,
+  "total": 457,
   "merkle_tree": {
-    "root": "1368637f0366a7433dbb4a965acecc2989dd4761759d9db2ba53647e28e2df0c",
-    "size": 453
+    "root": "72f3108f66f4a4a44618c0a15b7bd4f475361f66855a39db53ff7df454d4497b",
+    "size": 457
   },
   "verification_info": {
     "description": "Each log entry has a leaf_hash computed as SHA256(0x00 || canonical_entry_data). The Merkle tree root can be recomputed from all leaf hashes.",
