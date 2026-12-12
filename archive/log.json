@@ -6495,12 +6495,82 @@
       "tree_position": 463,
       "subject": "C=US, ST=New York, O=K3JDG, OU=K3JDG Certificate Authority, CN=K3JDG Root CA",
       "fingerprint_sha256": "b572c7252d87c8dc67a75396951f993cc8da10ba8c032e55a009239a20624849"
+    },
+    {
+      "id": 465,
+      "ca_id": 4,
+      "check_type": "dns",
+      "target": "k3jdg.com",
+      "success": true,
+      "details": "Verified [evidence sha256:cc818feab9f8268dc604629a3da8fe6b03837189caa677c67ab74f60f748d57b]",
+      "checked_at": "2026-12-11T12:00:23.628Z",
+      "nonce": "313e23b68e334af12050601a1c7a6359",
+      "leaf_hash": "c3ed29152461f0f07928cf92d7c39a94f9a4397b3abe5d287ad6dd8f84b88f3c",
+      "tree_position": 464,
+      "subject": "C=US, ST=New York, O=K3JDG, OU=K3JDG Certificate Authority, CN=K3JDG Root CA",
+      "fingerprint_sha256": "b572c7252d87c8dc67a75396951f993cc8da10ba8c032e55a009239a20624849"
+    },
+    {
+      "id": 466,
+      "ca_id": 3,
+      "check_type": "dns",
+      "target": "caramelfox.net",
+      "success": true,
+      "details": "Verified [evidence sha256:3380955509a3f60d2cc378c838bf35c11f6a1d2840589e6c9a8762cad5f6fa07]",
+      "checked_at": "2026-12-11T15:00:23.806Z",
+      "nonce": "a54b2fb011281504286bb8158b7d0fb2",
+      "leaf_hash": "2d841b42b62d52b8bd3afb3d7cc44b57556332b9d194a6e5e9cc60241f5b94e9",
+      "tree_position": 465,
+      "subject": "C=US, ST=New York, O=CaramelFox Networks LLC, OU=CaramelFox Networks Certificate Authority, CN=CaramelFox Networks Root CA",
+      "fingerprint_sha256": "8cb74bae1e0a9629a8b473882f4f400b3cacd87a123a00ac69754162609b7e35"
+    },
+    {
+      "id": 467,
+      "ca_id": 2,
+      "check_type": "dns",
+      "target": "winterfox.tech",
+      "success": true,
+      "details": "Verified [evidence sha256:75eb4ae4c197948b6e972a666ec0aa152f6028a0fe2a5a7e810159ae932a568d]",
+      "checked_at": "2026-12-11T17:30:24.478Z",
+      "nonce": "dc4174b7e5e9836fdc0855a9bcde0142",
+      "leaf_hash": "90e068ec328231c8e54b0aa9502fa0794e2992f8ad750961d354ed21b30ca3b9",
+      "tree_position": 466,
+      "subject": "C=US, ST=CA, L=Aptos, O=WinterFox, OU=WinterFox Certificate Authority, CN=WinterFox Root CA, E=abuse@winterfox.tech",
+      "fingerprint_sha256": "bff7aa3b2193b5988ca7d1091524593784d444789e7d0d9df4f30ef42281618e"
+    },
+    {
+      "id": 468,
+      "ca_id": 4,
+      "check_type": "dns",
+      "target": "k3jdg.com",
+      "success": true,
+      "details": "Verified [evidence sha256:8baf793e45696fc9197df9f53ac025c2d0a3ff49c568f98e0f251c2bc2ac146e]",
+      "checked_at": "2026-12-11T18:00:24.469Z",
+      "nonce": "91313a2c6a75eee19f53346c1be7feb4",
+      "leaf_hash": "86ca8a367fe5ce5f5656ec2a3251874696a7e9960b9def7b999a07f14ed706ba",
+      "tree_position": 467,
+      "subject": "C=US, ST=New York, O=K3JDG, OU=K3JDG Certificate Authority, CN=K3JDG Root CA",
+      "fingerprint_sha256": "b572c7252d87c8dc67a75396951f993cc8da10ba8c032e55a009239a20624849"
+    },
+    {
+      "id": 469,
+      "ca_id": 4,
+      "check_type": "dns",
+      "target": "k3jdg.com",
+      "success": true,
+      "details": "Verified [evidence sha256:99bd7a8f7b1b1b86f4c5f264d16a7fe7b702c4958aa828400100b257e672d842]",
+      "checked_at": "2026-12-12T00:00:24.285Z",
+      "nonce": "995b45101acb1aede92c7269eae42773",
+      "leaf_hash": "355250ddaacc90f265c8bc9da7a0d24a79c8a9ca9dbccd3e1362b7fedd48be79",
+      "tree_position": 468,
+      "subject": "C=US, ST=New York, O=K3JDG, OU=K3JDG Certificate Authority, CN=K3JDG Root CA",
+      "fingerprint_sha256": "b572c7252d87c8dc67a75396951f993cc8da10ba8c032e55a009239a20624849"
     }
   ],
-  "total": 464,
+  "total": 469,
   "merkle_tree": {
-    "root": "9008590266bfaeaece0962fc097f7a387dda6a0aca3a76e9071c60c23aacf162",
-    "size": 464
+    "root": "bc894e880130ff41d28becb2316244729262f48091acf3594d084e93d4f925f7",
+    "size": 469
   },
   "verification_info": {
     "description": "Each log entry has a leaf_hash computed as SHA256(0x00 || canonical_entry_data). The Merkle tree root can be recomputed from all leaf hashes.",
