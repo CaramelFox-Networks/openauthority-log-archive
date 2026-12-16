@@ -6705,12 +6705,40 @@
       "tree_position": 478,
       "subject": "C=US, ST=CA, L=Aptos, O=WinterFox, OU=WinterFox Certificate Authority, CN=WinterFox Root CA, E=abuse@winterfox.tech",
       "fingerprint_sha256": "bff7aa3b2193b5988ca7d1091524593784d444789e7d0d9df4f30ef42281618e"
+    },
+    {
+      "id": 480,
+      "ca_id": 3,
+      "check_type": "dns",
+      "target": "caramelfox.net",
+      "success": true,
+      "details": "Verified [evidence sha256:91d17725c790417010ad9ba892f1a89adf0021e18c14d7434b4b60e45722aa0f]",
+      "checked_at": "2026-12-15T15:00:29.588Z",
+      "nonce": "2ce42f2f485b00f51245f21bc629a9f4",
+      "leaf_hash": "29ea56c30df95c5de1690cb0b8453a3f7485dd80d307d2dbce463f223b91a517",
+      "tree_position": 479,
+      "subject": "C=US, ST=New York, O=CaramelFox Networks LLC, OU=CaramelFox Networks Certificate Authority, CN=CaramelFox Networks Root CA",
+      "fingerprint_sha256": "8cb74bae1e0a9629a8b473882f4f400b3cacd87a123a00ac69754162609b7e35"
+    },
+    {
+      "id": 481,
+      "ca_id": 2,
+      "check_type": "dns",
+      "target": "winterfox.tech",
+      "success": true,
+      "details": "Verified [evidence sha256:1e4f8b3f03036d662d390918200cac9b702ea19cddf530a65de96ce12e6c58fd]",
+      "checked_at": "2026-12-15T17:30:23.463Z",
+      "nonce": "a44f4066a3b771a9975690f4e084dfa7",
+      "leaf_hash": "d6829d9220205aa6ed8c99c2fdc20fa56ee41a60e805cc6d6e7b428b7b23e9bf",
+      "tree_position": 480,
+      "subject": "C=US, ST=CA, L=Aptos, O=WinterFox, OU=WinterFox Certificate Authority, CN=WinterFox Root CA, E=abuse@winterfox.tech",
+      "fingerprint_sha256": "bff7aa3b2193b5988ca7d1091524593784d444789e7d0d9df4f30ef42281618e"
     }
   ],
-  "total": 479,
+  "total": 481,
   "merkle_tree": {
-    "root": "d62cf9432ac4dfa31cb8a65dd98530f26df89aee2da5bcb1f196879cbe96aea0",
-    "size": 479
+    "root": "f6e33e62f94c9da694fab17d043da1b5d8b3822598489d9ba649ca716c31ef08",
+    "size": 481
   },
   "verification_info": {
     "description": "Each log entry has a leaf_hash computed as SHA256(0x00 || canonical_entry_data). The Merkle tree root can be recomputed from all leaf hashes.",
