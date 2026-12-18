@@ -6803,12 +6803,26 @@
       "tree_position": 485,
       "subject": "C=US, ST=New York, O=CaramelFox Networks LLC, OU=CaramelFox Networks Certificate Authority, CN=CaramelFox Networks Root CA",
       "fingerprint_sha256": "8cb74bae1e0a9629a8b473882f4f400b3cacd87a123a00ac69754162609b7e35"
+    },
+    {
+      "id": 487,
+      "ca_id": 2,
+      "check_type": "dns",
+      "target": "winterfox.tech",
+      "success": true,
+      "details": "Verified [evidence sha256:dc98e415e7c5e84775e066afb8783f9734f6765ac3183f44a252f241e38b40c8]",
+      "checked_at": "2026-12-18T17:30:26.101Z",
+      "nonce": "f67645d69e4ac3b72bf83335907c649c",
+      "leaf_hash": "4e2693f19a91625a09bccff53414cbad6330790d29e2086d8f444a2f357ebd04",
+      "tree_position": 486,
+      "subject": "C=US, ST=CA, L=Aptos, O=WinterFox, OU=WinterFox Certificate Authority, CN=WinterFox Root CA, E=abuse@winterfox.tech",
+      "fingerprint_sha256": "bff7aa3b2193b5988ca7d1091524593784d444789e7d0d9df4f30ef42281618e"
     }
   ],
-  "total": 486,
+  "total": 487,
   "merkle_tree": {
-    "root": "86fd070d588499d4901726ede8e1737251cc2a0877fffb9d1348fa52498a73b3",
-    "size": 486
+    "root": "17e97ca5809276ce7618c7ca19d53070e63abc11c55de6696ee4e0faa7b33684",
+    "size": 487
   },
   "verification_info": {
     "description": "Each log entry has a leaf_hash computed as SHA256(0x00 || canonical_entry_data). The Merkle tree root can be recomputed from all leaf hashes.",
