@@ -2,13 +2,13 @@
   "facts": {
     "tree_size": 489,
     "root": "fd40029f125f89c6272689bc61b85590c07ee7da98d8c4278c42a992149b60b3",
-    "release_checkpoint": 467,
+    "release_checkpoint": 468,
     "release_dnssec": "1 proven, 0 partial, 1 none",
-    "dnssec_in_evidence": "11 AD-flagged, 11 with RRSIGs",
-    "dnssec_validation": "2 proven to the root, 1 validated through a weak algorithm in their own zones, 0 signed without a recorded chain, 0 unsigned",
-    "previous_tree_size": 487,
-    "hours_since_last_passing_run": 4.3,
-    "rekor_skew": "median +0.4s, max +0.4s"
+    "dnssec_in_evidence": "15 AD-flagged, 15 with RRSIGs",
+    "dnssec_validation": "2 proven to the root, 2 validated through a weak algorithm in their own zones, 0 signed without a recorded chain, 0 unsigned",
+    "previous_tree_size": 488,
+    "hours_since_last_passing_run": 3.8,
+    "rekor_skew": "median +0.1s, max +0.1s"
   },
   "checks": [
     {
@@ -106,7 +106,7 @@
       "section": "Checkpoints",
       "label": "Checkpoints published",
       "ok": true,
-      "detail": "467",
+      "detail": "468",
       "warn_only": false
     },
     {
@@ -211,7 +211,7 @@
       "section": "Stored consistency proofs",
       "label": "Every stored proof verifies (RFC 9162)",
       "ok": true,
-      "detail": "466",
+      "detail": "467",
       "warn_only": false
     },
     {
@@ -225,7 +225,7 @@
       "section": "Inclusion proofs",
       "label": "Proofs checked",
       "ok": true,
-      "detail": "27 of 489 entries",
+      "detail": "26 of 489 entries",
       "warn_only": false
     },
     {
@@ -295,7 +295,7 @@
       "section": "Trust store release",
       "label": "Release is for the latest checkpoint",
       "ok": true,
-      "detail": "release checkpoint 467, latest 467",
+      "detail": "release checkpoint 468, latest 468",
       "warn_only": true
     },
     {
@@ -400,7 +400,7 @@
       "section": "Trust store release",
       "label": "Release is fresh (checkpoint within 48h)",
       "ok": true,
-      "detail": "checkpoint is 2.4h old",
+      "detail": "checkpoint is 3.6h old",
       "warn_only": false
     },
     {
@@ -428,7 +428,7 @@
       "section": "Verification evidence",
       "label": "Sampled checks with evidence",
       "ok": true,
-      "detail": "4 of 26 sampled checks reference evidence",
+      "detail": "4 of 25 sampled checks reference evidence",
       "warn_only": false
     },
     {
@@ -498,7 +498,7 @@
       "section": "History since last run",
       "label": "Log did not shrink",
       "ok": true,
-      "detail": "487 -> 489",
+      "detail": "488 -> 489",
       "warn_only": false
     },
     {
@@ -510,7 +510,7 @@
     },
     {
       "section": "History since last run",
-      "label": "Live consistency proof 487 -> 488 verifies against the saved root",
+      "label": "Live consistency proof 488 -> 489 verifies against the saved root",
       "ok": true,
       "detail": "",
       "warn_only": false
@@ -533,14 +533,14 @@
       "section": "History since last run",
       "label": "The last passing run was within 12h",
       "ok": true,
-      "detail": "4.3h ago (2026-12-19T13:32:27Z)",
+      "detail": "3.8h ago (2026-12-19T17:51:26Z)",
       "warn_only": true
     },
     {
       "section": "Static mirror",
       "label": "Mirror checkpoint is signed by the log key, and its tiles and entries reproduce its root",
       "ok": true,
-      "detail": "size 488",
+      "detail": "size 489",
       "warn_only": false
     },
     {
@@ -582,7 +582,7 @@
       "section": "Rekor anchors",
       "label": "Anchors checked this run",
       "ok": true,
-      "detail": "1 new or re-checked, 466 already verified",
+      "detail": "1 new or re-checked, 467 already verified",
       "warn_only": false
     },
     {
@@ -694,7 +694,7 @@
       "section": "Epochs",
       "label": "Every Rekor entry under the log key is a checkpoint or a declared retired entry",
       "ok": true,
-      "detail": "535 indexed: 464 current, 71 retired",
+      "detail": "536 indexed: 465 current, 71 retired",
       "warn_only": false
     },
     {
