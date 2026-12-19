@@ -2,10 +2,10 @@ tree_size: 487
 root: 17e97ca5809276ce7618c7ca19d53070e63abc11c55de6696ee4e0faa7b33684
 release_checkpoint: 466
 release_dnssec: 1 proven, 0 partial, 1 none
-dnssec_in_evidence: 7 AD-flagged, 7 with RRSIGs
-dnssec_validation: 2 proven to the root, 0 validated through a weak algorithm in their own zones, 0 signed without a recorded chain, 0 unsigned
+dnssec_in_evidence: 16 AD-flagged, 16 with RRSIGs
+dnssec_validation: 2 proven to the root, 2 validated through a weak algorithm in their own zones, 0 signed without a recorded chain, 0 unsigned
 previous_tree_size: 487
-hours_since_last_passing_run: 4.1
+hours_since_last_passing_run: 6.0
 
 == Log key ==
   [PASS] Published key equals the pinned key in known-epochs.json
@@ -77,7 +77,7 @@ hours_since_last_passing_run: 4.1
   [PASS] contentHash is the PEM bundle's SHA-256
   [PASS] Every CA in the release is eligible according to the log — 2 CA(s)
   [PASS] Every CA the log makes eligible is in the release
-  [PASS] Release is fresh (checkpoint within 48h) — checkpoint is 6.9h old
+  [PASS] Release is fresh (checkpoint within 48h) — checkpoint is 12.9h old
   [PASS] Every CA's DNSSEC status is backed by its evidence
   [WARN] No proven domain relies on a weak DNSSEC algorithm (at its TLD or root) — CA 3 caramelfox.net: net: ECDSA P-256 (alg 13)
 
@@ -85,7 +85,7 @@ hours_since_last_passing_run: 4.1
   [PASS] Every re-enrollment keeps the key, proves it holds it, and only narrows the constraints — 1 re-enrollment(s)
 
 == Verification evidence ==
-  [PASS] Sampled checks with evidence — 4 of 25 sampled checks reference evidence
+  [PASS] Sampled checks with evidence — 5 of 25 sampled checks reference evidence
   [PASS] No check whose evidence is not retrievable
   [PASS] No check whose evidence does not match the hash in its entry
   [PASS] No check whose evidence result differs from the entry
@@ -101,7 +101,7 @@ hours_since_last_passing_run: 4.1
   [PASS] Previously seen root is still the root of that prefix
   [PASS] No previously seen checkpoint changed
   [PASS] No previously seen checkpoint disappeared
-  [PASS] The last passing run was within 12h — 4.1h ago (2026-12-18T20:46:43Z)
+  [PASS] The last passing run was within 12h — 6.0h ago (2026-12-19T00:52:27Z)
 
 == Static mirror ==
   [PASS] Mirror checkpoint is signed by the log key, and its tiles and entries reproduce its root — size 487
