@@ -4,11 +4,10 @@
     "root": "fd40029f125f89c6272689bc61b85590c07ee7da98d8c4278c42a992149b60b3",
     "release_checkpoint": 468,
     "release_dnssec": "1 proven, 0 partial, 1 none",
-    "dnssec_in_evidence": "15 AD-flagged, 15 with RRSIGs",
-    "dnssec_validation": "2 proven to the root, 2 validated through a weak algorithm in their own zones, 0 signed without a recorded chain, 0 unsigned",
-    "previous_tree_size": 488,
-    "hours_since_last_passing_run": 3.8,
-    "rekor_skew": "median +0.1s, max +0.1s"
+    "dnssec_in_evidence": "12 AD-flagged, 12 with RRSIGs",
+    "dnssec_validation": "1 proven to the root, 2 validated through a weak algorithm in their own zones, 0 signed without a recorded chain, 0 unsigned",
+    "previous_tree_size": 489,
+    "hours_since_last_passing_run": 2.4
   },
   "checks": [
     {
@@ -225,7 +224,7 @@
       "section": "Inclusion proofs",
       "label": "Proofs checked",
       "ok": true,
-      "detail": "26 of 489 entries",
+      "detail": "25 of 489 entries",
       "warn_only": false
     },
     {
@@ -400,7 +399,7 @@
       "section": "Trust store release",
       "label": "Release is fresh (checkpoint within 48h)",
       "ok": true,
-      "detail": "checkpoint is 3.6h old",
+      "detail": "checkpoint is 6.0h old",
       "warn_only": false
     },
     {
@@ -428,7 +427,7 @@
       "section": "Verification evidence",
       "label": "Sampled checks with evidence",
       "ok": true,
-      "detail": "4 of 25 sampled checks reference evidence",
+      "detail": "4 of 23 sampled checks reference evidence",
       "warn_only": false
     },
     {
@@ -498,19 +497,12 @@
       "section": "History since last run",
       "label": "Log did not shrink",
       "ok": true,
-      "detail": "488 -> 489",
+      "detail": "489 -> 489",
       "warn_only": false
     },
     {
       "section": "History since last run",
       "label": "Previously seen root is still the root of that prefix",
-      "ok": true,
-      "detail": "",
-      "warn_only": false
-    },
-    {
-      "section": "History since last run",
-      "label": "Live consistency proof 488 -> 489 verifies against the saved root",
       "ok": true,
       "detail": "",
       "warn_only": false
@@ -533,7 +525,7 @@
       "section": "History since last run",
       "label": "The last passing run was within 12h",
       "ok": true,
-      "detail": "3.8h ago (2026-12-19T17:51:26Z)",
+      "detail": "2.4h ago (2026-12-19T21:38:53Z)",
       "warn_only": true
     },
     {
@@ -582,7 +574,7 @@
       "section": "Rekor anchors",
       "label": "Anchors checked this run",
       "ok": true,
-      "detail": "1 new or re-checked, 467 already verified",
+      "detail": "0 new or re-checked, 468 already verified",
       "warn_only": false
     },
     {
