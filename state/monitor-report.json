@@ -1,13 +1,14 @@
 {
   "facts": {
-    "tree_size": 493,
-    "root": "1c1ee1643700ad556f1d3e84c084391316312e035c31ed45897ffc1e4b887e8c",
-    "release_checkpoint": 472,
+    "tree_size": 495,
+    "root": "b0c2994abfa907eb2bd135f9227f34c5f7ef144bd273f723db6c408b73a8ca9e",
+    "release_checkpoint": 474,
     "release_dnssec": "1 proven, 0 partial, 1 none",
-    "dnssec_in_evidence": "15 AD-flagged, 15 with RRSIGs",
-    "dnssec_validation": "3 proven to the root, 1 validated through a weak algorithm in their own zones, 0 signed without a recorded chain, 0 unsigned",
+    "dnssec_in_evidence": "32 AD-flagged, 32 with RRSIGs",
+    "dnssec_validation": "7 proven to the root, 1 validated through a weak algorithm in their own zones, 0 signed without a recorded chain, 0 unsigned",
     "previous_tree_size": 493,
-    "hours_since_last_passing_run": 7.9
+    "hours_since_last_passing_run": 7.6,
+    "rekor_skew": "median +0.1s, max +0.1s"
   },
   "checks": [
     {
@@ -63,7 +64,7 @@
       "section": "Log entries",
       "label": "Leaf hash = SHA-256(0x00 || JCS(entry))",
       "ok": true,
-      "detail": "493 entries",
+      "detail": "495 entries",
       "warn_only": false
     },
     {
@@ -105,7 +106,7 @@
       "section": "Checkpoints",
       "label": "Checkpoints published",
       "ok": true,
-      "detail": "472",
+      "detail": "474",
       "warn_only": false
     },
     {
@@ -210,7 +211,7 @@
       "section": "Stored consistency proofs",
       "label": "Every stored proof verifies (RFC 9162)",
       "ok": true,
-      "detail": "471",
+      "detail": "473",
       "warn_only": false
     },
     {
@@ -224,7 +225,7 @@
       "section": "Inclusion proofs",
       "label": "Proofs checked",
       "ok": true,
-      "detail": "25 of 493 entries",
+      "detail": "27 of 495 entries",
       "warn_only": false
     },
     {
@@ -294,7 +295,7 @@
       "section": "Trust store release",
       "label": "Release is for the latest checkpoint",
       "ok": true,
-      "detail": "release checkpoint 472, latest 472",
+      "detail": "release checkpoint 474, latest 474",
       "warn_only": true
     },
     {
@@ -399,7 +400,7 @@
       "section": "Trust store release",
       "label": "Release is fresh (checkpoint within 48h)",
       "ok": true,
-      "detail": "checkpoint is 18.0h old",
+      "detail": "checkpoint is 1.6h old",
       "warn_only": false
     },
     {
@@ -427,7 +428,7 @@
       "section": "Verification evidence",
       "label": "Sampled checks with evidence",
       "ok": true,
-      "detail": "4 of 25 sampled checks reference evidence",
+      "detail": "9 of 27 sampled checks reference evidence",
       "warn_only": false
     },
     {
@@ -497,12 +498,19 @@
       "section": "History since last run",
       "label": "Log did not shrink",
       "ok": true,
-      "detail": "493 -> 493",
+      "detail": "493 -> 495",
       "warn_only": false
     },
     {
       "section": "History since last run",
       "label": "Previously seen root is still the root of that prefix",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "History since last run",
+      "label": "Live consistency proof 493 -> 495 verifies against the saved root",
       "ok": true,
       "detail": "",
       "warn_only": false
@@ -525,14 +533,14 @@
       "section": "History since last run",
       "label": "The last passing run was within 12h",
       "ok": true,
-      "detail": "7.9h ago (2026-12-22T04:08:50Z)",
+      "detail": "7.6h ago (2026-12-22T12:01:42Z)",
       "warn_only": true
     },
     {
       "section": "Static mirror",
       "label": "Mirror checkpoint is signed by the log key, and its tiles and entries reproduce its root",
       "ok": true,
-      "detail": "size 493",
+      "detail": "size 495",
       "warn_only": false
     },
     {
@@ -574,7 +582,7 @@
       "section": "Rekor anchors",
       "label": "Anchors checked this run",
       "ok": true,
-      "detail": "0 new or re-checked, 472 already verified",
+      "detail": "2 new or re-checked, 472 already verified",
       "warn_only": false
     },
     {
@@ -686,7 +694,7 @@
       "section": "Epochs",
       "label": "Every Rekor entry under the log key is a checkpoint or a declared retired entry",
       "ok": true,
-      "detail": "540 indexed: 469 current, 71 retired",
+      "detail": "542 indexed: 471 current, 71 retired",
       "warn_only": false
     },
     {
