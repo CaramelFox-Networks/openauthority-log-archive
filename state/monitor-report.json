@@ -1,13 +1,14 @@
 {
   "facts": {
-    "tree_size": 499,
-    "root": "4c150cfa2ec079e0c12d9dcdec69c4dfd3d8981d406b7ab0505671149661d87f",
-    "release_checkpoint": 478,
+    "tree_size": 500,
+    "root": "c3313bb90a74706eb9aa122835bbf7617b80581df0330259f657e38dc44bfb82",
+    "release_checkpoint": 479,
     "release_dnssec": "1 proven, 0 partial, 1 none",
-    "dnssec_in_evidence": "8 AD-flagged, 8 with RRSIGs",
-    "dnssec_validation": "1 proven to the root, 1 validated through a weak algorithm in their own zones, 0 signed without a recorded chain, 0 unsigned",
+    "dnssec_in_evidence": "34 AD-flagged, 34 with RRSIGs",
+    "dnssec_validation": "7 proven to the root, 2 validated through a weak algorithm in their own zones, 0 signed without a recorded chain, 0 signed only with an algorithm the service can't check, 0 unsigned",
     "previous_tree_size": 499,
-    "hours_since_last_passing_run": 7.7
+    "hours_since_last_passing_run": 7.4,
+    "rekor_skew": "median +0.2s, max +0.2s"
   },
   "checks": [
     {
@@ -61,9 +62,16 @@
     },
     {
       "section": "Log entries",
+      "label": "Every entry is dated between the checkpoint before it and the one that covers it",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Log entries",
       "label": "Leaf hash = SHA-256(0x00 || JCS(entry))",
       "ok": true,
-      "detail": "499 entries",
+      "detail": "500 entries",
       "warn_only": false
     },
     {
@@ -105,7 +113,7 @@
       "section": "Checkpoints",
       "label": "Checkpoints published",
       "ok": true,
-      "detail": "478",
+      "detail": "479",
       "warn_only": false
     },
     {
@@ -125,6 +133,13 @@
     {
       "section": "Checkpoints",
       "label": "Timestamps never go backwards",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Checkpoints",
+      "label": "No checkpoint is dated in the future",
       "ok": true,
       "detail": "",
       "warn_only": false
@@ -210,7 +225,7 @@
       "section": "Stored consistency proofs",
       "label": "Every stored proof verifies (RFC 9162)",
       "ok": true,
-      "detail": "477",
+      "detail": "478",
       "warn_only": false
     },
     {
@@ -224,7 +239,7 @@
       "section": "Inclusion proofs",
       "label": "Proofs checked",
       "ok": true,
-      "detail": "25 of 499 entries",
+      "detail": "26 of 500 entries",
       "warn_only": false
     },
     {
@@ -294,12 +309,26 @@
       "section": "Trust store release",
       "label": "Release is for the latest checkpoint",
       "ok": true,
-      "detail": "release checkpoint 478, latest 478",
+      "detail": "release checkpoint 479, latest 479",
       "warn_only": true
     },
     {
       "section": "Trust store release",
       "label": "Release time is the checkpoint time and counts match",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Trust store release",
+      "label": "It is a trust store release, with its certificates in order of their fingerprints",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Trust store release",
+      "label": "No certificate whose certificate or evidence can't be read",
       "ok": true,
       "detail": "",
       "warn_only": false
@@ -321,6 +350,48 @@
     {
       "section": "Trust store release",
       "label": "No certificate whose PEM does not match its fingerprints",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Trust store release",
+      "label": "No certificate whose certificate is not one plain PEM block",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Trust store release",
+      "label": "No certificate whose certificate can't be read",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Trust store release",
+      "label": "No certificate whose subject is not what its certificate says",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Trust store release",
+      "label": "No certificate whose not_after is not what its certificate says",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Trust store release",
+      "label": "No certificate whose DNSSEC status is missing",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Trust store release",
+      "label": "No certificate whose evidence is not every status event and the latest check of each name in the log",
       "ok": true,
       "detail": "",
       "warn_only": false
@@ -383,9 +454,37 @@
     },
     {
       "section": "Trust store release",
+      "label": "The release's rules are the published ones",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Trust store release",
+      "label": "No two certificates have the same CA id",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Trust store release",
+      "label": "The CA list names the same certificates",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Trust store release",
       "label": "Every CA in the release is eligible according to the log",
       "ok": true,
       "detail": "2 CA(s)",
+      "warn_only": false
+    },
+    {
+      "section": "Trust store release",
+      "label": "Every CA in the release is limited to names that passed their checks",
+      "ok": true,
+      "detail": "",
       "warn_only": false
     },
     {
@@ -399,7 +498,7 @@
       "section": "Trust store release",
       "label": "Release is fresh (checkpoint within 48h)",
       "ok": true,
-      "detail": "checkpoint is 15.5h old",
+      "detail": "checkpoint is 1.3h old",
       "warn_only": false
     },
     {
@@ -425,9 +524,16 @@
     },
     {
       "section": "Verification evidence",
+      "label": "Every check since December 2026 names its evidence",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Verification evidence",
       "label": "Sampled checks with evidence",
       "ok": true,
-      "detail": "2 of 23 sampled checks reference evidence",
+      "detail": "10 of 26 checks (sampled, or behind the release) reference evidence",
       "warn_only": false
     },
     {
@@ -446,7 +552,21 @@
     },
     {
       "section": "Verification evidence",
+      "label": "No check whose evidence can't be read",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Verification evidence",
       "label": "No check whose evidence result differs from the entry",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Verification evidence",
+      "label": "No check whose CA's certificate is not retrievable, or not the one the log names",
       "ok": true,
       "detail": "",
       "warn_only": false
@@ -460,14 +580,14 @@
     },
     {
       "section": "Verification evidence",
-      "label": "No check whose evidence expects another certificate's record",
+      "label": "No check whose evidence expects another certificate",
       "ok": true,
       "detail": "",
       "warn_only": false
     },
     {
       "section": "Verification evidence",
-      "label": "No check whose evidence expects another certificate's hash",
+      "label": "No check whose evidence was not captured when the check was logged",
       "ok": true,
       "detail": "",
       "warn_only": false
@@ -488,7 +608,21 @@
     },
     {
       "section": "Verification evidence",
+      "label": "No check whose evidence of a signed answer leaves out its DNSSEC chain",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Verification evidence",
       "label": "No check whose RDAP response does not contain the hash in its remarks",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "Verification evidence",
+      "label": "No check whose RDAP response is not for a network that holds the range",
       "ok": true,
       "detail": "",
       "warn_only": false
@@ -497,12 +631,19 @@
       "section": "History since last run",
       "label": "Log did not shrink",
       "ok": true,
-      "detail": "499 -> 499",
+      "detail": "499 -> 500",
       "warn_only": false
     },
     {
       "section": "History since last run",
       "label": "Previously seen root is still the root of that prefix",
+      "ok": true,
+      "detail": "",
+      "warn_only": false
+    },
+    {
+      "section": "History since last run",
+      "label": "Live consistency proof 499 -> 500 verifies against the saved root",
       "ok": true,
       "detail": "",
       "warn_only": false
@@ -525,14 +666,14 @@
       "section": "History since last run",
       "label": "The last passing run was within 12h",
       "ok": true,
-      "detail": "7.7h ago (2026-12-25T01:44:03Z)",
+      "detail": "7.4h ago (2026-12-25T09:28:07Z)",
       "warn_only": true
     },
     {
       "section": "Static mirror",
       "label": "Mirror checkpoint is signed by the log key, and its tiles and entries reproduce its root",
       "ok": true,
-      "detail": "size 499",
+      "detail": "size 500",
       "warn_only": false
     },
     {
@@ -574,7 +715,7 @@
       "section": "Rekor anchors",
       "label": "Anchors checked this run",
       "ok": true,
-      "detail": "0 new or re-checked, 478 already verified",
+      "detail": "1 new or re-checked, 478 already verified",
       "warn_only": false
     },
     {
@@ -686,7 +827,7 @@
       "section": "Epochs",
       "label": "Every Rekor entry under the log key is a checkpoint or a declared retired entry",
       "ok": true,
-      "detail": "546 indexed: 475 current, 71 retired",
+      "detail": "547 indexed: 476 current, 71 retired",
       "warn_only": false
     },
     {
@@ -698,5 +839,6 @@
     }
   ],
   "failed": 0,
-  "warnings": 2
+  "warnings": 2,
+  "unfetched": []
 }
