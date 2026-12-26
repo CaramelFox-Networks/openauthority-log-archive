@@ -4,10 +4,10 @@
     "root": "42267b27e85413259c48f05ece32ff54945d215ba5496a75923961d254579e1d",
     "release_checkpoint": 480,
     "release_dnssec": "1 proven, 0 partial, 1 none",
-    "dnssec_in_evidence": "32 AD-flagged, 32 with RRSIGs",
-    "dnssec_validation": "5 proven to the root, 3 validated through a weak algorithm in their own zones, 0 signed without a recorded chain, 0 signed only with an algorithm the service can't check, 0 unsigned",
+    "dnssec_in_evidence": "27 AD-flagged, 27 with RRSIGs",
+    "dnssec_validation": "5 proven to the root, 2 validated through a weak algorithm in their own zones, 0 signed without a recorded chain, 0 signed only with an algorithm the service can't check, 0 unsigned",
     "previous_tree_size": 501,
-    "hours_since_last_passing_run": 4.4
+    "hours_since_last_passing_run": 6.4
   },
   "checks": [
     {
@@ -504,7 +504,7 @@
       "section": "Trust store release",
       "label": "Release is fresh (checkpoint within 48h)",
       "ok": true,
-      "detail": "checkpoint is 8.6h old",
+      "detail": "checkpoint is 15.0h old",
       "warn_only": false
     },
     {
@@ -539,7 +539,7 @@
       "section": "Verification evidence",
       "label": "Sampled checks with evidence",
       "ok": true,
-      "detail": "8 of 27 checks (sampled, or behind the release) reference evidence",
+      "detail": "8 of 26 checks (sampled, or behind the release) reference evidence",
       "warn_only": false
     },
     {
@@ -665,7 +665,7 @@
       "section": "History since last run",
       "label": "The last passing run was within 12h",
       "ok": true,
-      "detail": "4.4h ago (2026-12-25T22:10:06Z)",
+      "detail": "6.4h ago (2026-12-26T02:37:01Z)",
       "warn_only": true
     },
     {
