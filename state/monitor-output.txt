@@ -1,11 +1,12 @@
-tree_size: 501
-root: 42267b27e85413259c48f05ece32ff54945d215ba5496a75923961d254579e1d
-release_checkpoint: 480
+tree_size: 502
+root: 089f4dcb804ed8287eef842f70d88b18c72c7b82c5ee018141b1e8ce93173d67
+release_checkpoint: 481
 release_dnssec: 1 proven, 0 partial, 1 none
-dnssec_in_evidence: 27 AD-flagged, 27 with RRSIGs
-dnssec_validation: 5 proven to the root, 2 validated through a weak algorithm in their own zones, 0 signed without a recorded chain, 0 signed only with an algorithm the service can't check, 0 unsigned
+dnssec_in_evidence: 28 AD-flagged, 28 with RRSIGs
+dnssec_validation: 6 proven to the root, 1 validated through a weak algorithm in their own zones, 0 signed without a recorded chain, 0 signed only with an algorithm the service can't check, 0 unsigned
 previous_tree_size: 501
-hours_since_last_passing_run: 6.4
+hours_since_last_passing_run: 6.9
+rekor_skew: median -0.3s, max -0.3s
 
 == Log key ==
   [PASS] Published key equals the pinned key in known-epochs.json
@@ -18,7 +19,7 @@ hours_since_last_passing_run: 6.4
   [PASS] Log order matches entry id order
   [PASS] Timestamps never go backwards
   [PASS] Every entry is dated between the checkpoint before it and the one that covers it
-  [PASS] Leaf hash = SHA-256(0x00 || JCS(entry)) — 501 entries
+  [PASS] Leaf hash = SHA-256(0x00 || JCS(entry)) — 502 entries
 
 == Tree head ==
   [PASS] Export root equals recomputed root
@@ -28,7 +29,7 @@ hours_since_last_passing_run: 6.4
   [PASS] Reported current size equals the log
 
 == Checkpoints ==
-  [PASS] Checkpoints published — 480
+  [PASS] Checkpoints published — 481
   [PASS] Every root equals MTH of the log prefix
   [PASS] Tree size never decreases
   [PASS] Timestamps never go backwards
@@ -46,11 +47,11 @@ hours_since_last_passing_run: 6.4
 
 == Stored consistency proofs ==
   [PASS] Every consecutive pair has a stored proof
-  [PASS] Every stored proof verifies (RFC 9162) — 479
+  [PASS] Every stored proof verifies (RFC 9162) — 480
   [PASS] Every stored proof equals RFC 6962 PROOF(m, D[n])
 
 == Inclusion proofs ==
-  [PASS] Proofs checked — 25 of 501 entries
+  [PASS] Proofs checked — 26 of 502 entries
   [PASS] Each proof is for the right entry and position
   [PASS] Each proof's root is MTH(treeSize)
   [PASS] Published siblings reach the root
@@ -61,11 +62,11 @@ hours_since_last_passing_run: 6.4
   [PASS] Live proofs verify and equal PROOF(m, D[n]) — 12 pairs
 
 == Trust store release ==
-  [PASS] The release is not older than the one seen last time — checkpoint 480 then, checkpoint 480 now
+  [PASS] The release is not older than the one seen last time — checkpoint 480 then, checkpoint 481 now
   [PASS] Manifest signatures verify with the pinned hybrid keys
   [PASS] Manifest SHA-256 matches
   [PASS] Release checkpoint is a published checkpoint
-  [PASS] Release is for the latest checkpoint — release checkpoint 480, latest 480
+  [PASS] Release is for the latest checkpoint — release checkpoint 481, latest 481
   [PASS] Release time is the checkpoint time and counts match
   [PASS] It is a trust store release, with its certificates in order of their fingerprints
   [PASS] No certificate whose certificate or evidence can't be read
@@ -92,7 +93,7 @@ hours_since_last_passing_run: 6.4
   [PASS] Every CA in the release is eligible according to the log — 2 CA(s)
   [PASS] Every CA in the release is limited to names that passed their checks
   [PASS] Every CA the log makes eligible is in the release
-  [PASS] Release is fresh (checkpoint within 48h) — checkpoint is 15.0h old
+  [PASS] Release is fresh (checkpoint within 48h) — checkpoint is 0.4h old
   [PASS] Every CA's DNSSEC status is backed by its evidence
   [WARN] No proven domain relies on a weak DNSSEC algorithm (at its TLD or root) — CA 3 caramelfox.net: net: ECDSA P-256 (alg 13)
 
@@ -101,7 +102,7 @@ hours_since_last_passing_run: 6.4
 
 == Verification evidence ==
   [PASS] Every check since December 2026 names its evidence
-  [PASS] Sampled checks with evidence — 8 of 26 checks (sampled, or behind the release) reference evidence
+  [PASS] Sampled checks with evidence — 7 of 27 checks (sampled, or behind the release) reference evidence
   [PASS] No check whose evidence is not retrievable
   [PASS] No check whose evidence does not match the hash in its entry
   [PASS] No check whose evidence can't be read
@@ -117,14 +118,15 @@ hours_since_last_passing_run: 6.4
   [PASS] No check whose RDAP response is not for a network that holds the range
 
 == History since last run ==
-  [PASS] Log did not shrink — 501 -> 501
+  [PASS] Log did not shrink — 501 -> 502
   [PASS] Previously seen root is still the root of that prefix
+  [PASS] Live consistency proof 501 -> 502 verifies against the saved root
   [PASS] No previously seen checkpoint changed
   [PASS] No previously seen checkpoint disappeared
-  [PASS] The last passing run was within 12h — 6.4h ago (2026-12-26T02:37:01Z)
+  [PASS] The last passing run was within 12h — 6.9h ago (2026-12-26T09:00:21Z)
 
 == Static mirror ==
-  [PASS] Mirror checkpoint is signed by the log key, and its tiles and entries reproduce its root — size 501
+  [PASS] Mirror checkpoint is signed by the log key, and its tiles and entries reproduce its root — size 502
   [PASS] Mirror's tree is a prefix of the API's log
   [PASS] Every mirror entry is the API's entry at that position
   [PASS] Mirror checkpoint is one of the log's published checkpoints
@@ -134,7 +136,7 @@ hours_since_last_passing_run: 6.4
   [PASS] Rekor's served key is in Sigstore's TUF trusted root
 
 == Rekor anchors ==
-  [PASS] Anchors checked this run — 0 new or re-checked, 480 already verified
+  [PASS] Anchors checked this run — 1 new or re-checked, 480 already verified
   [PASS] Every checkpoint records a Rekor entry
   [PASS] Every entry can be fetched from Rekor
   [PASS] Rekor returns the recorded entry
@@ -154,7 +156,7 @@ hours_since_last_passing_run: 6.4
 
 == Epochs ==
   [PASS] First checkpoint is the recorded genesis
-  [PASS] Every Rekor entry under the log key is a checkpoint or a declared retired entry — 548 indexed: 477 current, 71 retired
+  [PASS] Every Rekor entry under the log key is a checkpoint or a declared retired entry — 549 indexed: 478 current, 71 retired
   [WARN] Every checkpoint's entry appears in Rekor's search index — 3 missing (Rekor's index is best-effort; entries are verified by UUID above)
 
-116/118 checks passed, 2 warning(s)
+117/119 checks passed, 2 warning(s)
