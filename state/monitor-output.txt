@@ -2,10 +2,10 @@ tree_size: 513
 root: 4e6ab26b1a7abe8634d0c1619ec36058209420b269fb827a1beca6b3d29d331b
 release_checkpoint: 492
 release_dnssec: 1 proven, 0 partial, 1 none
-dnssec_in_evidence: 28 AD-flagged, 28 with RRSIGs
-dnssec_validation: 4 proven to the root, 3 validated through a weak algorithm in their own zones, 0 signed without a recorded chain, 0 signed only with an algorithm the service can't check, 0 unsigned
+dnssec_in_evidence: 32 AD-flagged, 32 with RRSIGs
+dnssec_validation: 6 proven to the root, 2 validated through a weak algorithm in their own zones, 0 signed without a recorded chain, 0 signed only with an algorithm the service can't check, 0 unsigned
 previous_tree_size: 513
-hours_since_last_passing_run: 5.0
+hours_since_last_passing_run: 8.6
 
 == Log key ==
   [PASS] Published key equals the pinned key in known-epochs.json
@@ -92,7 +92,7 @@ hours_since_last_passing_run: 5.0
   [PASS] Every CA in the release is eligible according to the log — 2 CA(s)
   [PASS] Every CA in the release is limited to names that passed their checks
   [PASS] Every CA the log makes eligible is in the release
-  [PASS] Release is fresh (checkpoint within 48h) — checkpoint is 9.2h old
+  [PASS] Release is fresh (checkpoint within 48h) — checkpoint is 17.8h old
   [PASS] Every CA's DNSSEC status is backed by its evidence
   [WARN] No proven domain relies on a weak DNSSEC algorithm (at its TLD or root) — CA 3 caramelfox.net: net: ECDSA P-256 (alg 13)
 
@@ -101,7 +101,7 @@ hours_since_last_passing_run: 5.0
 
 == Verification evidence ==
   [PASS] Every check since December 2026 names its evidence
-  [PASS] Sampled checks with evidence — 7 of 27 checks (sampled, or behind the release) reference evidence
+  [PASS] Sampled checks with evidence — 8 of 27 checks (sampled, or behind the release) reference evidence
   [PASS] No check whose evidence is not retrievable
   [PASS] No check whose evidence does not match the hash in its entry
   [PASS] No check whose evidence can't be read
@@ -121,7 +121,7 @@ hours_since_last_passing_run: 5.0
   [PASS] Previously seen root is still the root of that prefix
   [PASS] No previously seen checkpoint changed
   [PASS] No previously seen checkpoint disappeared
-  [PASS] The last passing run was within 12h — 5.0h ago (2026-12-31T22:08:56Z)
+  [PASS] The last passing run was within 12h — 8.6h ago (2027-01-01T03:10:55Z)
 
 == Static mirror ==
   [PASS] Mirror checkpoint is signed by the log key, and its tiles and entries reproduce its root — size 513
