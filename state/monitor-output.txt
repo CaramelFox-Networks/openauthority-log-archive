@@ -3,9 +3,9 @@ root: 9cb7b0f7b2e5dd931abb6c58207131eea31a9cdc6428c20d164721c4942b6848
 release_checkpoint: 494
 release_dnssec: 1 proven, 0 partial, 1 none
 dnssec_in_evidence: 30 AD-flagged, 30 with RRSIGs
-dnssec_validation: 6 proven to the root, 2 validated through a weak algorithm in their own zones, 0 signed without a recorded chain, 0 signed only with an algorithm the service can't check, 0 unsigned
+dnssec_validation: 5 proven to the root, 3 validated through a weak algorithm in their own zones, 0 signed without a recorded chain, 0 signed only with an algorithm the service can't check, 0 unsigned
 previous_tree_size: 515
-hours_since_last_passing_run: 5.2
+hours_since_last_passing_run: 6.8
 
 == Log key ==
   [PASS] Published key equals the pinned key in known-epochs.json
@@ -92,7 +92,7 @@ hours_since_last_passing_run: 5.2
   [PASS] Every CA in the release is eligible according to the log — 2 CA(s)
   [PASS] Every CA in the release is limited to names that passed their checks
   [PASS] Every CA the log makes eligible is in the release
-  [PASS] Release is fresh (checkpoint within 48h) — checkpoint is 7.6h old
+  [PASS] Release is fresh (checkpoint within 48h) — checkpoint is 14.4h old
   [PASS] Every CA's DNSSEC status is backed by its evidence
   [WARN] No proven domain relies on a weak DNSSEC algorithm (at its TLD or root) — CA 3 caramelfox.net: net: ECDSA P-256 (alg 13)
 
@@ -121,7 +121,7 @@ hours_since_last_passing_run: 5.2
   [PASS] Previously seen root is still the root of that prefix
   [PASS] No previously seen checkpoint changed
   [PASS] No previously seen checkpoint disappeared
-  [PASS] The last passing run was within 12h — 5.2h ago (2027-01-01T20:25:44Z)
+  [PASS] The last passing run was within 12h — 6.8h ago (2027-01-02T01:35:34Z)
 
 == Static mirror ==
   [PASS] Mirror checkpoint is signed by the log key, and its tiles and entries reproduce its root — size 515

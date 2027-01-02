@@ -5,9 +5,9 @@
     "release_checkpoint": 494,
     "release_dnssec": "1 proven, 0 partial, 1 none",
     "dnssec_in_evidence": "30 AD-flagged, 30 with RRSIGs",
-    "dnssec_validation": "6 proven to the root, 2 validated through a weak algorithm in their own zones, 0 signed without a recorded chain, 0 signed only with an algorithm the service can't check, 0 unsigned",
+    "dnssec_validation": "5 proven to the root, 3 validated through a weak algorithm in their own zones, 0 signed without a recorded chain, 0 signed only with an algorithm the service can't check, 0 unsigned",
     "previous_tree_size": 515,
-    "hours_since_last_passing_run": 5.2
+    "hours_since_last_passing_run": 6.8
   },
   "checks": [
     {
@@ -504,7 +504,7 @@
       "section": "Trust store release",
       "label": "Release is fresh (checkpoint within 48h)",
       "ok": true,
-      "detail": "checkpoint is 7.6h old",
+      "detail": "checkpoint is 14.4h old",
       "warn_only": false
     },
     {
@@ -665,7 +665,7 @@
       "section": "History since last run",
       "label": "The last passing run was within 12h",
       "ok": true,
-      "detail": "5.2h ago (2027-01-01T20:25:44Z)",
+      "detail": "6.8h ago (2027-01-02T01:35:34Z)",
       "warn_only": true
     },
     {
